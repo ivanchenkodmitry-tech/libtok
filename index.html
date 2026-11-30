@@ -659,7 +659,7 @@
     }
 
     .showcase-meta {
- display: flex;
+      display: flex;
       flex-direction: column;
       justify-content: center;
       height: 100%;
@@ -943,14 +943,35 @@
       height: 24px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
-      font-weight: 400;
-      color: var(--accent-warm);
+      font-size: 0;
+      color: transparent;
       flex-shrink: 0;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.2s;
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background-color: var(--accent-warm);
+      border-radius: 1px;
+      transform: translate(-50%, -50%);
+    }
+
+    .faq-icon::before {
+      width: 10px;
+      height: 1.5px;
+    }
+
+    .faq-icon::after {
+      width: 1.5px;
+      height: 10px;
     }
 
     .faq-item[open] .faq-icon {
@@ -1095,6 +1116,7 @@
       }
       .showcase-meta {
         height: auto;
+        padding: 0;
       }
       .channels-box,
       .contact-panel {
@@ -1664,6 +1686,7 @@
         title: "Г. Гарсиа Маркес, «Сто лет одиночества»",
         feedTitle: "Лёд, который изменил Макондо",
         videoSrc: "videos/odinochestvo.mp4",
+        hasOffsetPreview: false,
         barrier: "Сцена первого чуда в Макондо: через удивление героев перед обычным льдом раскрывается тема памяти, одиночества и столкновения эпох",
         question: "Память о чуде — это дар или приговор?"
       },
@@ -1671,7 +1694,8 @@
         genre: "Визуальная поэзия",
         title: "Б. Л. Пастернак, «Зимняя ночь» (из романа «Доктор Живаго»)",
         feedTitle: "Знак надежды или прощания?",
-        videoSrc: "videos/givago.mp4",
+        videoSrc: "videos/givago.mp4#t=2",
+        hasOffsetPreview: true,
         barrier: "Через образ зимнего окна, одинокого огонька свечи и человека, пишущего в тишине, ролик передаёт атмосферу ожидания, хрупкости человеческих чувств и тепла среди тревог, а погасшая в финале свеча оставляет ощущение недосказанности",
         question: "Всегда ли надежда помогает или иногда мешает принять реальность?"
       },
@@ -1679,7 +1703,8 @@
         genre: "Литературный ремикс",
         title: "Н. В. Гоголь, «Ревизор»",
         feedTitle: "Когда хочется произвести впечатление",
-        videoSrc: "videos/hlestakov.mp4",
+        videoSrc: "videos/hlestakov.mp4#t=2",
+        hasOffsetPreview: true,
         barrier: "Один обеденный эпизод становится способом познакомиться с характером Хлестакова и интонацией всей комедии. Его восторги и манера говорить показывают, что смешное у Гоголя рождается из самих персонажей",
         question: "Узнаём ли мы в героях Гоголя себя?"
       },
@@ -1688,6 +1713,7 @@
         title: "А. С. Пушкин, «Евгений Онегин»",
         feedTitle: "Два века спустя. Что изменилось?",
         videoSrc: "videos/onegin.mp4",
+        hasOffsetPreview: false,
         barrier: "Ролик предлагает сравнить две эпохи через повседневные действия одного героя и задуматься, изменил ли прогресс человека или только дал ему новые инструменты для старых привычек",
         question: "Если бы Онегин жил сегодня, он был бы интересным человеком или просто скучающим мажором?"
       }
@@ -1699,7 +1725,10 @@
     const showcasePlayBtn = document.getElementById("showcase-play-btn");
 
     let heroAutoPaused = false;
+    let heroStarted = false;
     let showcaseAutoPaused = false;
+    let showcaseStarted = false;
+    let currentHasOffsetPreview = false;
 
     function startHeroTeaser() {
       if (showcaseVideo && !showcaseVideo.paused) {
@@ -1708,7 +1737,10 @@
       }
       if (heroPlayBtn) heroPlayBtn.classList.add("hidden");
       if (heroVideo) {
-        heroVideo.currentTime = 0;
+        if (!heroStarted) {
+          heroVideo.currentTime = 0;
+          heroStarted = true;
+        }
         heroVideo.play().catch(() => {});
       }
     }
@@ -1720,6 +1752,12 @@
       }
       if (showcasePlayBtn) showcasePlayBtn.classList.add("hidden");
       if (showcaseVideo) {
+        if (!showcaseStarted) {
+          if (currentHasOffsetPreview) {
+            showcaseVideo.currentTime = 0;
+          }
+          showcaseStarted = true;
+        }
         showcaseVideo.play().catch(() => {});
       }
     }
@@ -1781,6 +1819,9 @@
       document.getElementById("sc-feed-title").textContent = item.feedTitle;
       document.getElementById("sc-barrier").textContent = item.barrier;
       document.getElementById("sc-question").textContent = item.question;
+
+      currentHasOffsetPreview = item.hasOffsetPreview;
+      showcaseStarted = false;
 
       if (showcaseVideo) {
         showcaseVideo.pause();
