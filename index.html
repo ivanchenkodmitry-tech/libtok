@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>LibTok — видеообложки для литературы</title>
-  <meta name="description" content="LibTok — просветительский медиапроект о классической и современной литературе в формате видеообложек. Работа с образами и смыслами по методике pre-reading.">
+  <title>LibTok — короткие вертикальные видео о литературе</title>
+  <meta name="description" content="LibTok — просветительский медиапроект о классической и современной литературе в формате коротких вертикальных видео. Работа с образами и смыслами по методике pre-reading.">
   <link rel="canonical" href="https://libtok.ru/">
 
   <!-- Иконки и манифест -->
@@ -22,8 +22,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LibTok">
   <meta property="og:url" content="https://libtok.ru/">
-  <meta property="og:title" content="LibTok — видеообложки для литературы">
-  <meta property="og:description" content="Видеообложки по классической и современной литературе для издательств, библиотек, школ и культурных проектов.">
+  <meta property="og:title" content="LibTok — короткие вертикальные видео о литературе">
+  <meta property="og:description" content="Короткие вертикальные видеоролики по классической и современной литературе для издательств, библиотек, школ и культурных проектов.">
   <meta property="og:image" content="https://libtok.ru/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -36,7 +36,7 @@
     "@type": "WebSite",
     "name": "LibTok",
     "url": "https://libtok.ru/",
-    "description": "LibTok — просветительский медиапроект о классической и современной литературе в формате видеообложек."
+    "description": "LibTok — просветительский медиапроект о классической и современной литературе в формате коротких вертикальных видео."
   }
   </script>
 
@@ -63,7 +63,7 @@
       --accent-warm-soft: rgba(229, 169, 60, 0.12);
       --accent-warm-border: rgba(229, 169, 60, 0.35);
 
-      --radius-lg: 16px;
+      --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
     }
@@ -82,8 +82,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
     }
 
     .container {
@@ -107,7 +111,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      height: 74px;
       overflow: hidden;
       gap: 16px;
     }
@@ -121,7 +125,7 @@
     }
 
     .logo img {
-      height: 38px;
+      height: 40px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -129,14 +133,14 @@
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       list-style: none;
     }
 
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.89rem;
+      font-size: 0.9rem;
       transition: color 0.2s;
       white-space: nowrap;
     }
@@ -158,10 +162,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 22px;
+      padding: 13px 24px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       text-decoration: none;
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s, transform 0.2s;
@@ -191,8 +195,8 @@
     }
 
     .btn-sm {
-      padding: 8px 18px;
-      font-size: 0.85rem;
+      padding: 9px 18px;
+      font-size: 0.86rem;
     }
 
     /* Чередующиеся полосы секций */
@@ -218,7 +222,6 @@
     .band-alt .card,
     .band-alt .metric-card,
     .band-alt .showcase-box,
-    .band-alt .contact-panel,
     .band-alt .mech-card,
     .band-alt .faq-item {
       background-color: var(--card-on-alt);
@@ -226,45 +229,45 @@
 
     /* 1. HERO */
     .hero-section {
-      padding: 48px 0 46px;
+      padding: 68px 0 64px;
       overflow: hidden;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
+      gap: 44px;
       align-items: center;
     }
 
     .eyebrow {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: var(--radius-sm);
       background: var(--accent-warm-soft);
       border: 1px solid var(--accent-warm-border);
       color: var(--accent-warm);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-size: clamp(2.05rem, 3.8vw, 3.15rem);
       line-height: 1.12;
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--accent-white);
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .hero-sub {
       color: var(--text-muted);
-      font-size: 1.01rem;
-      line-height: 1.58;
-      margin-bottom: 20px;
+      font-size: 1.04rem;
+      line-height: 1.62;
+      margin-bottom: 24px;
       max-width: 620px;
     }
 
@@ -272,54 +275,54 @@
     .hero-principles {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 28px;
     }
 
     .hero-principle-col {
       background: var(--card-on-dark);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 15px 17px;
+      padding: 18px 20px;
     }
 
     .hero-principle-col h3 {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--accent-white);
-      line-height: 1.32;
-      margin-bottom: 6px;
+      line-height: 1.35;
+      margin-bottom: 8px;
     }
 
     .hero-principle-col p {
       color: var(--text-muted);
-      font-size: 0.84rem;
-      line-height: 1.48;
+      font-size: 0.86rem;
+      line-height: 1.5;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     /* Реалистичный смартфон с наклоном вправо */
     .hero-phone-wrap {
       display: flex;
       justify-content: center;
-      padding: 6px 0;
+      padding: 12px 0;
     }
 
     .iphone-mockup {
-      width: 276px;
-      border-radius: 40px;
-      padding: 9px;
+      width: 288px;
+      border-radius: 42px;
+      padding: 10px;
       background: linear-gradient(145deg, #2D2D37 0%, #121217 100%);
       border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        16px 24px 52px rgba(0, 0, 0, 0.85),
+        18px 28px 60px rgba(0, 0, 0, 0.85),
         inset 0 0 0 2px #09090C;
-      transform: rotate(3.2deg);
+      transform: rotate(3.5deg);
       transition: transform 0.35s ease;
     }
 
@@ -328,7 +331,7 @@
     }
 
     .iphone-screen {
-      border-radius: 31px;
+      border-radius: 33px;
       background: #070709;
       overflow: hidden;
       display: flex;
@@ -340,8 +343,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 18px 5px;
-      font-size: 0.7rem;
+      padding: 10px 20px 6px;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #FFFFFF;
       background: #070709;
@@ -349,80 +352,32 @@
     }
 
     .iphone-notch {
-      width: 80px;
-      height: 15px;
+      width: 84px;
+      height: 16px;
       background: #000;
       border-radius: 999px;
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      top: 7px;
+      top: 8px;
     }
 
     .iphone-video {
       width: 100%;
-      aspect-ratio: 9 / 15;
+      aspect-ratio: 9 / 15.2;
       background: #050507;
       position: relative;
     }
 
-    .iphone-video video {
+    .iphone-video iframe {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      border: 0;
       display: block;
-      background: #050507;
-    }
-
-    /* Крупная кнопка Play поверх видеоплееров */
-    .video-play-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(13, 13, 17, 0.24);
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s, opacity 0.25s;
-      z-index: 5;
-    }
-
-    .video-play-overlay:hover {
-      background: rgba(13, 13, 17, 0.12);
-    }
-
-    .video-play-circle {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--bg-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .video-play-overlay:hover .video-play-circle {
-      transform: scale(1.07);
-      background: var(--accent-warm);
-    }
-
-    .video-play-circle svg {
-      width: 24px;
-      height: 24px;
-      margin-left: 3px;
-    }
-
-    .video-play-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
     }
 
     .iphone-dock {
-      padding: 9px 11px 12px;
+      padding: 10px 12px 14px;
       background: #0B0B0F;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: grid;
@@ -434,17 +389,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 8px 9px;
-      border-radius: 11px;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.04);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
       line-height: 1.2;
-      cursor: pointer;
       transition: 0.2s;
     }
 
@@ -455,38 +409,37 @@
     }
 
     .dock-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
 
     /* Общие отступы секций */
     .section-pad {
-      padding: 56px 0;
+      padding: 80px 0;
     }
 
     .section-head {
       max-width: 760px;
-      margin-bottom: 28px;
+      margin-bottom: 44px;
     }
 
     .section-num {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-warm);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: block;
     }
 
     .section-head h2 {
-      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--accent-white);
-      margin-bottom: 8px;
-      line-height: 1.18;
+      margin-bottom: 12px;
     }
 
     .section-head h2:last-child {
@@ -495,25 +448,25 @@
 
     .section-head p {
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 1.02rem;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 22px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 22px;
     }
 
     .card {
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 21px 24px;
+      padding: 28px;
       transition: border-color 0.2s, background-color 0.2s;
     }
 
@@ -524,43 +477,50 @@
 
     .card-index {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent-warm);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
       background: var(--accent-warm-soft);
       border: 1px solid var(--accent-warm-border);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .card h3 {
-      font-size: 1.08rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--accent-white);
-      margin-bottom: 7px;
-      line-height: 1.32;
+      margin-bottom: 10px;
     }
 
     .card p {
       color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
+      font-size: 0.95rem;
     }
 
-    /* 2. Витрина (4 карточки в один ряд) */
+    /* 2. Интерактивная витрина (4 карточки в один ряд) */
+    .tabs-hint {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+
     .tabs-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 32px;
     }
 
     .tab-btn {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      padding: 13px 15px;
+      gap: 12px;
+      padding: 16px 18px;
       border-radius: var(--radius-md);
       background: var(--card-on-alt);
       border: 1px solid var(--border-strong);
@@ -589,16 +549,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-size: 0.68rem;
       flex-shrink: 0;
-      margin-top: 1px;
-      color: var(--accent-warm);
-    }
-
-    .tab-play-badge svg {
-      width: 11px;
-      height: 11px;
-      display: block;
-      margin-left: 1.5px;
+      margin-top: 2px;
     }
 
     .tab-btn.active .tab-play-badge {
@@ -609,20 +562,20 @@
     .tab-text {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .tab-title {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 700;
       line-height: 1.25;
     }
 
     .tab-sub {
-      font-size: 0.79rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
       font-weight: 400;
-      line-height: 1.32;
+      line-height: 1.35;
     }
 
     .tab-btn.active .tab-sub {
@@ -631,12 +584,12 @@
 
     .showcase-box {
       display: grid;
-      grid-template-columns: 290px 1fr;
-      gap: 28px;
+      grid-template-columns: 310px 1fr;
+      gap: 36px;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 24px;
-      align-items: stretch;
+      padding: 32px;
+      align-items: start;
       background-color: var(--card-on-alt);
     }
 
@@ -647,28 +600,24 @@
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid var(--border-strong);
-      position: relative;
     }
 
-    .showcase-player video {
+    .showcase-player iframe {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-      background: #08080A;
+      border: 0;
     }
 
     .showcase-meta {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      height: 100%;
-      gap: 14px;
-      padding: 16px 0;
+      justify-content: flex-start;
+      padding-top: 6px;
+      gap: 16px;
     }
 
     .showcase-genre {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -676,33 +625,31 @@
     }
 
     .showcase-title {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--accent-white);
-      margin-top: 2px;
-      line-height: 1.25;
+      margin-top: 4px;
     }
 
     .meta-block {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 18px 20px;
     }
 
     .meta-block-label {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-dim);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .meta-block p {
       color: var(--text-main);
-      font-size: 0.93rem;
-      line-height: 1.48;
+      font-size: 0.96rem;
     }
 
     .meta-block p.feed-title-bold {
@@ -711,27 +658,92 @@
     }
 
     .showcase-cta-row {
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
-    /* Раздел «Методика Pre-Reading: от ролика к тексту» */
+    /* Выделенный блок «Площадки проекта» под витриной */
+    .channels-box {
+      margin-top: 32px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      scroll-margin-top: 96px;
+    }
+
+    .channels-info {
+      max-width: 420px;
+    }
+
+    .channels-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-white);
+      margin-bottom: 4px;
+    }
+
+    .channels-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .channels-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .channel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--card-on-dark);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .channel-pill svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-warm);
+      flex-shrink: 0;
+    }
+
+    .channel-pill:hover {
+      border-color: var(--accent-warm);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Раздел «Методология Pre-Reading: от клипа к тексту» */
     .mechanics-top-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 18px;
+      margin-bottom: 18px;
     }
 
     .mechanics-bottom-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 18px;
     }
 
     .mech-card {
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 19px 22px;
+      padding: 24px 26px;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -744,83 +756,39 @@
       background-color: var(--card-hover);
     }
 
-    .mech-card h3 {
-      font-size: 1.08rem;
-      color: var(--accent-white);
+    .mech-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-warm);
       margin-bottom: 6px;
+    }
+
+    .mech-card h3 {
+      font-size: 1.14rem;
+      color: var(--accent-white);
+      margin-bottom: 8px;
     }
 
     .mech-card p {
       color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: 0.93rem;
+      line-height: 1.55;
     }
 
-    /* Раздел «Площадки и статистика проекта» */
-    .channels-box {
-      background: var(--card-on-alt);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 20px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .channels-title {
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: var(--accent-white);
-    }
-
-    .channels-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .channel-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: var(--bg-dark);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: background 0.2s, border-color 0.2s, transform 0.2s;
-    }
-
-    .channel-pill svg {
-      width: 15px;
-      height: 15px;
-      color: var(--accent-warm);
-      flex-shrink: 0;
-    }
-
-    .channel-pill:hover {
-      border-color: var(--accent-warm);
-      background: var(--card-hover);
-      transform: translateY(-1px);
-    }
-
+    /* Цифры пилота и признание */
     .metrics-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: 22px;
+      margin-bottom: 24px;
     }
 
     .metric-card {
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 20px 22px;
+      padding: 26px 28px;
       transition: border-color 0.2s, background-color 0.2s;
     }
 
@@ -830,38 +798,41 @@
     }
 
     .metric-value {
-      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
       font-weight: 800;
       color: var(--accent-warm);
       letter-spacing: -0.02em;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .metric-desc {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
-    .authors-box {
-      background: var(--card-on-alt);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px 22px;
+    .recognition-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .authors-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .recognition-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .recognition-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
       color: var(--accent-warm);
-      margin-bottom: 6px;
     }
 
-    .authors-list {
+    .recognition-list strong {
       color: var(--text-main);
-      font-size: 0.93rem;
-      line-height: 1.55;
     }
 
     /* СМИ о нас */
@@ -869,15 +840,23 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 18px;
+    }
+
+    .media-source {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-warm);
+      margin-bottom: 8px;
     }
 
     .media-citation {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--accent-white);
-      margin-bottom: 8px;
-      line-height: 1.38;
+      margin-bottom: 10px;
     }
 
     .media-link {
@@ -886,7 +865,7 @@
       gap: 6px;
       color: var(--accent-white);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       border-bottom: 1px solid var(--border-strong);
       padding-bottom: 2px;
@@ -902,7 +881,7 @@
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .faq-item {
@@ -923,15 +902,15 @@
 
     .faq-question {
       list-style: none;
-      padding: 15px 20px;
-      font-size: 0.98rem;
+      padding: 20px 24px;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--accent-white);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
     .faq-question::-webkit-details-marker {
@@ -939,39 +918,18 @@
     }
 
     .faq-icon {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
-      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0;
-      color: transparent;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--accent-warm);
       flex-shrink: 0;
-      transition: transform 0.25s ease, border-color 0.2s;
-    }
-
-    .faq-icon::before,
-    .faq-icon::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      background-color: var(--accent-warm);
-      border-radius: 1px;
-      transform: translate(-50%, -50%);
-    }
-
-    .faq-icon::before {
-      width: 10px;
-      height: 1.5px;
-    }
-
-    .faq-icon::after {
-      width: 1.5px;
-      height: 10px;
+      transition: transform 0.25s ease;
     }
 
     .faq-item[open] .faq-icon {
@@ -979,24 +937,37 @@
     }
 
     .faq-answer {
-      padding: 0 20px 18px;
+      padding: 0 24px 22px;
       color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.55;
+      font-size: 0.95rem;
+      line-height: 1.6;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding-top: 12px;
+      padding-top: 14px;
     }
 
-    /* Блок «Партнёрам» */
+    /* Блок контактов */
     .contact-panel {
+      margin-top: 28px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 24px 28px;
+      padding: 32px 36px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-start;
+      justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 24px;
+    }
+
+    .contact-text h3 {
+      font-size: 1.4rem;
+      color: var(--accent-white);
+      margin-bottom: 6px;
+    }
+
+    .contact-text p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 520px;
     }
 
     .contact-buttons {
@@ -1008,9 +979,9 @@
     /* Подвал */
     footer {
       background-color: var(--bg-dark);
-      padding: 24px 0;
+      padding: 32px 0;
       color: var(--text-dim);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .footer-inner {
@@ -1018,7 +989,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
     }
 
     .footer-link {
@@ -1059,15 +1030,14 @@
     }
 
     /* Адаптив */
-    @media (max-width: 1024px) {
+    @media (max-width: 1060px) {
       .nav {
         flex-wrap: wrap;
         height: auto;
         padding: 10px 0;
-        overflow: visible;
       }
       .logo {
-        height: 50px;
+        height: 44px;
       }
       .logo img {
         height: 34px;
@@ -1078,7 +1048,7 @@
         overflow-x: auto;
         padding: 8px 0 4px;
         border-top: 1px solid var(--border-subtle);
-        gap: 16px;
+        gap: 18px;
         -webkit-overflow-scrolling: touch;
       }
       .nav-links::-webkit-scrollbar {
@@ -1091,9 +1061,6 @@
 
     @media (max-width: 960px) {
       .hero-section {
-        padding: 36px 0;
-      }
-      .section-pad {
         padding: 44px 0;
       }
       .hero-grid,
@@ -1112,30 +1079,18 @@
         grid-template-columns: 1fr;
       }
       .showcase-player {
-        width: 100%;
-        max-width: 280px;
-        justify-self: center;
-        margin: 0;
-      }
-      .showcase-meta {
-        height: auto;
-        padding: 0;
+        max-width: 300px;
+        margin: 0 auto;
       }
       .channels-box,
       .contact-panel {
-        padding: 20px;
+        padding: 24px 20px;
       }
     }
 
     @media (max-width: 600px) {
       .tabs-grid {
         grid-template-columns: 1fr;
-      }
-      .showcase-cta-row .btn {
-        white-space: normal;
-        text-align: center;
-        line-height: 1.3;
-        padding: 10px 18px;
       }
     }
   </style>
@@ -1162,14 +1117,12 @@
         <img src="logo.png" alt="LibTok">
       </a>
       <ul class="nav-links">
-        <li><a href="#formats">Витрина</a></li>
-        <li><a href="#usage">Использование</a></li>
-        <li><a href="#how-it-works">Методика</a></li>
+        <li><a href="#formats">Примеры</a></li>
+        <li><a href="#partners">Партнёрам</a></li>
+        <li><a href="#how-it-works">Как&nbsp;работает</a></li>
         <li><a href="#media">Публикации</a></li>
-        <li><a href="#platforms">Площадки</a></li>
-        <li><a href="#cooperation">Партнёрам</a></li>
-        <li><a href="#faq">Вопросы</a></li>
-        <li><a href="#partners">Контакты</a></li>
+        <li><a href="#pilot">Опыт&nbsp;пилота</a></li>
+        <li><a href="#faq">Частые&nbsp;вопросы</a></li>
       </ul>
       <div class="nav-actions">
         <a href="#formats" class="btn btn-primary btn-sm">Смотреть</a>
@@ -1182,27 +1135,27 @@
     <section class="band-dark hero-section">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Видеообложки в формате 9:16 • Методика Pre-Reading</span>
-          <h1>Взгляните на литературу по-новому</h1>
+          <span class="eyebrow">Короткие видео в&nbsp;формате&nbsp;9:16 • Методика Pre-Reading</span>
+          <h1>Смотри на&nbsp;литературу по&#8209;новому</h1>
           <p class="hero-sub">
-            Книжные обложки нового поколения в формате мобильного видео. Помогаем электронным библиотекам, издательствам, школам и учреждениям культуры находить своих читателей в современном медиаформате
+            Книжные обложки нового поколения в&nbsp;формате мобильного видео. Помогаем электронным библиотекам, издательствам, школам и&nbsp;учреждениям культуры привлекать читателей в&nbsp;привычном медиаформате
           </p>
 
           <div class="hero-principles">
             <div class="hero-principle-col">
-              <h3>Конкурируем не с текстом, а с бесконечным скроллингом</h3>
-              <p>Видеообложка не подменяет книгу, а помогает преодолеть «баннерную слепоту» в лентах соцсетей и создаёт точку первичного контакта с произведением.</p>
+              <h3>Конкурируем не&nbsp;с&nbsp;текстом, а&nbsp;с&nbsp;бесконечным скроллингом</h3>
+              <p>Короткое видео не&nbsp;подменяет книгу, а&nbsp;помогает преодолеть «баннерную слепоту» в&nbsp;лентах соцсетей и&nbsp;создаёт точку первичного контакта с&nbsp;произведением.</p>
             </div>
 
             <div class="hero-principle-col">
-              <h3>Видео — не пересказ, а эмоциональный триггер</h3>
-              <p>В основу ролика ложится одна сцена, образ или конфликт, которые создают интригу, вызывают эмоцию, эффект узнавания, сопереживание или ностальгию.</p>
+              <h3>Видео&nbsp;— не&nbsp;пересказ, а&nbsp;эмоциональный триггер</h3>
+              <p>В&nbsp;основу ролика ложится одна сцена, образ или&nbsp;конфликт, которые создают интригу, вызывают эмоцию, эффект узнавания, сопереживание или&nbsp;ностальгию.</p>
             </div>
           </div>
 
           <div class="hero-cta">
-            <a href="#how-it-works" class="btn btn-primary">О методике</a>
-            <a href="libtok_mediakit.pdf" target="_blank" rel="noopener" class="btn btn-outline">Смотреть медиакит</a>
+            <a href="#how-it-works" class="btn btn-primary">О&nbsp;методике</a>
+            <a href="#start" class="btn btn-outline">Обсудить пилот</a>
           </div>
         </div>
 
@@ -1216,36 +1169,22 @@
                 <span>5G • 100%</span>
               </div>
               <div class="iphone-video">
-                <video
-                  id="hero-teaser-video"
-                  src="videos/treyler.mp4#t=2.5"
-                  controls
-                  playsinline
-                  preload="metadata"
-                  title="LibTok — видеообложки для литературы">
-                </video>
-                <button
-                  type="button"
-                  id="hero-play-btn"
-                  class="video-play-overlay"
-                  aria-label="Запустить тизер LibTok"
-                  onclick="startHeroTeaser()">
-                  <span class="video-play-circle">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <polygon points="6 4 20 12 6 20 6 4"/>
-                    </svg>
-                  </span>
-                </button>
+                <iframe
+                  src="https://vkvideo.ru/video_ext.php?oid=-233875281&id=456239091&hd=2"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+                  allowfullscreen
+                  title="LibTok — Анна Каренина">
+                </iframe>
               </div>
               <div class="iphone-dock">
-                <a href="#" onclick="return false;" class="dock-btn">
+                <a href="https://svet.rusneb.ru/" target="_blank" rel="noopener" class="dock-btn">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
                     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
                   </svg>
                   <span>Читать<br>книгу</span>
                 </a>
-                <a href="#" onclick="return false;" class="dock-btn">
+                <a href="https://svet.rusneb.ru/" target="_blank" rel="noopener" class="dock-btn">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
                     <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
@@ -1259,246 +1198,94 @@
       </div>
     </section>
 
-    <!-- 2. Как это выглядит (Литература в движении) — Фон: сланцевый графит -->
+    <!-- 2. Примеры (Интерактивная витрина + Площадки проекта) — Фон: сланцевый графит -->
     <section id="formats" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
-          <span class="section-num">Как это выглядит</span>
-          <h2>Литература в движении</h2>
+          <span class="section-num">Примеры</span>
+          <h2>Интерактивная витрина</h2>
         </div>
 
+        <div class="tabs-hint">Нажмите на&nbsp;направление для&nbsp;переключения ролика:</div>
         <div class="tabs-grid" role="tablist">
           <button class="tab-btn active" role="tab" aria-selected="true" onclick="selectFormat(0, this)">
-            <span class="tab-play-badge">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
+            <span class="tab-play-badge">▶</span>
             <span class="tab-text">
-              <span class="tab-title">Классика в кадре</span>
-              <span class="tab-sub">Атмосферные сцены из художественной прозы</span>
+              <span class="tab-title">Классика в&nbsp;кадре</span>
+              <span class="tab-sub">Атмосферные сцены из&nbsp;художественной прозы</span>
             </span>
           </button>
 
           <button class="tab-btn" role="tab" aria-selected="false" onclick="selectFormat(1, this)">
-            <span class="tab-play-badge">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
+            <span class="tab-play-badge">▶</span>
             <span class="tab-text">
               <span class="tab-title">Визуальная поэзия</span>
-              <span class="tab-sub">Ритм, метафоры и рифмы в кадре</span>
+              <span class="tab-sub">Ритм, метафоры и&nbsp;рифмы в&nbsp;видеоформате</span>
             </span>
           </button>
 
           <button class="tab-btn" role="tab" aria-selected="false" onclick="selectFormat(2, this)">
-            <span class="tab-play-badge">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
+            <span class="tab-play-badge">▶</span>
             <span class="tab-text">
               <span class="tab-title">Литературный ремикс</span>
-              <span class="tab-sub">Знакомые сюжеты в неожиданной эстетике</span>
+              <span class="tab-sub">Знакомые сюжеты в&nbsp;неожиданной эстетике</span>
             </span>
           </button>
 
           <button class="tab-btn" role="tab" aria-selected="false" onclick="selectFormat(3, this)">
-            <span class="tab-play-badge">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
+            <span class="tab-play-badge">▶</span>
             <span class="tab-text">
-              <span class="tab-title">Сюжеты с подвохом</span>
-              <span class="tab-sub">Параллели эпох, загадки и скрытые детали в кадре</span>
+              <span class="tab-title">Сюжеты с&nbsp;подвохом</span>
+              <span class="tab-sub">Параллели эпох, загадки и&nbsp;скрытые детали в&nbsp;кадре</span>
             </span>
           </button>
         </div>
 
         <div class="showcase-box">
           <div class="showcase-player">
-            <video
-              id="showcase-video"
-              src="videos/odinochestvo.mp4"
-              controls
-              playsinline
-              preload="metadata"
+            <iframe
+              id="showcase-iframe"
+              src="https://vkvideo.ru/video_ext.php?oid=-233875281&id=456239094&hd=2"
+              loading="lazy"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+              allowfullscreen
               title="LibTok — Г. Гарсиа Маркес, «Сто лет одиночества»">
-            </video>
-            <button
-              type="button"
-              id="showcase-play-btn"
-              class="video-play-overlay"
-              aria-label="Запустить видеообложку"
-              onclick="startShowcaseVideo()">
-              <span class="video-play-circle">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="6 4 20 12 6 20 6 4"/>
-                </svg>
-              </span>
-            </button>
+            </iframe>
           </div>
 
           <div class="showcase-meta">
             <div>
-              <div class="showcase-genre" id="sc-genre">Классика в кадре</div>
-              <h3 class="showcase-title" id="sc-title">Г. Гарсиа Маркес, «Сто лет одиночества»</h3>
+              <div class="showcase-genre" id="sc-genre">Классика в&nbsp;кадре</div>
+              <h3 class="showcase-title" id="sc-title">Г.&nbsp;Гарсиа Маркес, «Сто лет одиночества»</h3>
             </div>
 
             <div class="meta-block">
-              <div class="meta-block-label">Заголовок в ленте</div>
+              <div class="meta-block-label">Заголовок в&nbsp;ленте</div>
               <p class="feed-title-bold" id="sc-feed-title">Лёд, который изменил Макондо</p>
             </div>
 
             <div class="meta-block">
               <div class="meta-block-label">Смысловой акцент</div>
-              <p id="sc-barrier">Сцена первого чуда в Макондо: через удивление героев перед обычным льдом раскрывается тема памяти, одиночества и столкновения эпох</p>
+              <p id="sc-barrier">Сцена первого чуда в&nbsp;Макондо: через удивление героев перед обычным льдом раскрывается тема памяти, одиночества и&nbsp;столкновения эпох</p>
             </div>
 
             <div class="meta-block">
-              <div class="meta-block-label">Вопрос для обсуждения</div>
-              <p id="sc-question">Память о чуде — это дар или приговор?</p>
+              <div class="meta-block-label">Вопрос для&nbsp;обсуждения</div>
+              <p id="sc-question">Память о&nbsp;чуде&nbsp;— это дар или&nbsp;приговор?</p>
             </div>
 
             <div class="showcase-cta-row">
-              <a href="#partners" class="btn btn-outline btn-sm">Запросить демо-ролик по вашей книге →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Где и как использовать — Фон: тёмный графит -->
-    <section id="usage" class="band-dark section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">Где и как использовать</span>
-          <h2>От книжной полки до экрана смартфона</h2>
-        </div>
-        <div class="grid-2">
-          <div class="card">
-            <span class="card-index">Каталоги и цифровые платформы</span>
-            <h3>Электронным библиотекам и книжным сервисам</h3>
-            <p>Видеообложки для карточек каталога и внешний контент для соцсетей с прямыми ссылками на произведения</p>
-          </div>
-          <div class="card">
-            <span class="card-index">Культурная среда</span>
-            <h3>Библиотекам и культурным центрам</h3>
-            <p>Формат «Живые полки» (QR-навигация на стеллажах и выставках), контент для экранов в залах и соцсетей учреждения</p>
-          </div>
-          <div class="card">
-            <span class="card-index">Книжный рынок</span>
-            <h3>Издательствам</h3>
-            <p>Серийный выпуск видеообложек для новинок и переизданий без дорогого продакшна</p>
-          </div>
-          <div class="card">
-            <span class="card-index">Образование</span>
-            <h3>Школам, вузам и образовательным проектам</h3>
-            <p>Готовый инструмент предтекстовой работы на уроках литературы, материалы для квизов, викторин и тематических мероприятий</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Как это работает (Методика Pre-Reading) — Фон: сланцевый графит -->
-    <section id="how-it-works" class="band-alt section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">Как это работает</span>
-          <h2>Методика Pre-Reading:<br>от ролика к тексту</h2>
-        </div>
-
-        <!-- 2 плашки сверху -->
-        <div class="mechanics-top-grid">
-          <div class="mech-card">
-            <div>
-              <span class="card-index">Разрушение стереотипа</span>
-              <h3>«А он совсем не такой!»</h3>
-              <p>Неожиданный визуальный образ героя или несерьёзный анимационный формат ролика снижают барьер обращения к тексту как к сложной классической литературе</p>
-            </div>
-          </div>
-
-          <div class="mech-card">
-            <div>
-              <span class="card-index">Эффект сближения</span>
-              <h3>«Оказывается, это про нас»</h3>
-              <p>Знакомые жизненные ситуации, чувства и конфликты обнаруживаются в произведениях прошлых эпох, а герои становятся близкими и понятными современному читателю</p>
+              <a href="#start" class="btn btn-outline btn-sm">Обсудить похожий ролик для&nbsp;вашей книги&nbsp;→</a>
             </div>
           </div>
         </div>
 
-        <!-- 3 плашки в один ряд -->
-        <div class="mechanics-bottom-grid">
-          <div class="mech-card">
-            <div>
-              <span class="card-index">Визуальная загадка</span>
-              <h3>«Угадай героя по детали»</h3>
-              <p>Зритель считывает эпоху, предмет, жест или интонацию персонажа до появления титров с названием произведения — включается эффект узнавания</p>
-            </div>
+        <!-- Выделенный блок «Площадки проекта» -->
+        <div id="channels" class="channels-box">
+          <div class="channels-info">
+            <div class="channels-title">Площадки проекта LibTok</div>
+            <div class="channels-sub">Больше 60&nbsp;роликов в&nbsp;открытом доступе&nbsp;— подписывайтесь и&nbsp;тестируйте реакции аудитории</div>
           </div>
-
-          <div class="mech-card">
-            <div>
-              <span class="card-index">Культурный код</span>
-              <h3>«Продолжи цитату»</h3>
-              <p>Знакомая фраза помещается в острый визуальный контекст, побуждая зрителя вспомнить первоисточник или проверить себя в комментариях</p>
-            </div>
-          </div>
-
-          <div class="mech-card">
-            <div>
-              <span class="card-index">Прерванная кульминация</span>
-              <h3>«Что было дальше?»</h3>
-              <p>Сцена обрывается на пике нравственного выбора героя, формируя дефицит знания и мотив открыть полный текст книги</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Что о нас пишут (СМИ и профессиональные издания о проекте) — Фон: тёмный графит -->
-    <section id="media" class="band-dark section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">Что о нас пишут</span>
-          <h2>СМИ и профессиональные издания<br>о проекте</h2>
-        </div>
-
-        <div class="grid-3">
-          <article class="card media-card">
-            <div>
-              <span class="card-index">Журнал «Современная библиотека»</span>
-              <div class="media-citation">LibTok: в поиске новых форм книжной коммуникации</div>
-              <p>Статья о методике <em>pre-reading</em> и библиотечных практиках вовлечения молодёжи в чтение</p>
-            </div>
-            <a href="https://modern-lib.ru/assets/upload/journals/2026-2/Ivanchenko.pdf" target="_blank" rel="noopener" class="media-link">Открыть PDF статьи ↗</a>
-          </article>
-
-          <article class="card media-card">
-            <div>
-              <span class="card-index">Журнал «Университетская книга»</span>
-              <div class="media-citation">Проект LibTok: короткие ИИ-видео для продвижения литературы</div>
-              <p>Материал о применении генеративных технологий для популяризации литературы и работы с фондами</p>
-            </div>
-            <a href="https://www.unkniga.ru/kultura/proekt-libtok-korotkie-ii-video-dlia-prodvizheniia-literatury.html" target="_blank" rel="noopener" class="media-link">Читать материал ↗</a>
-          </article>
-
-          <article class="card media-card">
-            <div>
-              <span class="card-index">Научно-практический журнал «МИК»</span>
-              <div class="media-citation">От скроллинга к чтению: видеоролики как средство реализации pre-reading</div>
-              <p>Публикация о медиаобразовательном потенциале вертикальных видеообложек</p>
-            </div>
-            <a href="https://mic.org.ru/vyp/39-3/39-3-ivanchenko.pdf" target="_blank" rel="noopener" class="media-link">Открыть PDF статьи ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Где смотреть выпуски (Площадки и статистика проекта) — Фон: сланцевый графит -->
-    <section id="platforms" class="band-alt section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">Где смотреть выпуски</span>
-          <h2>Площадки и статистика проекта</h2>
-        </div>
-
-        <div class="channels-box">
-          <div class="channels-title">Официальные каналы LibTok</div>
           <div class="channels-links">
             <a href="https://vk.com/libtok" target="_blank" rel="noopener" class="channel-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9l6 6-6 6"/><path d="M4 4v7a4 4 0 0 0 4 4h11"/></svg>
@@ -1526,105 +1313,226 @@
             </a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="metrics-bar">
-          <div class="metric-card">
-            <div class="metric-value">70+</div>
-            <div class="metric-desc">выпущенных видеообложек</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">150 000+</div>
-            <div class="metric-desc">просмотров на видеоплатформах и в соцсетях</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">50 000+</div>
-            <div class="metric-desc">уникальных зрителей</div>
-          </div>
+    <!-- 3. Где и как использовать — Фон: тёмный графит -->
+    <section id="partners" class="band-dark section-pad">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">Где и&nbsp;как использовать</span>
+          <h2>Сценарии интеграции для&nbsp;партнёров</h2>
         </div>
-
-        <div class="authors-box">
-          <div class="authors-label">Авторы в каталоге проекта</div>
-          <p class="authors-list">
-            А. Пушкин, Н. Гоголь, Ф. Достоевский, Л. Толстой, С. Есенин, М. Цветаева, А. Блок, М. Твен, Г. Гарсиа Маркес, О. Генри, Э. М. Ремарк, А. де Сент-Экзюпери и другие классики отечественной и мировой литературы.
-          </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-index">01 • Электронные библиотеки</span>
+            <h3>Электронным библиотекам и&nbsp;книжным сервисам</h3>
+            <p>Видеотизеры для&nbsp;карточек каталога и&nbsp;внешний контент для&nbsp;соцсетей с&nbsp;прямыми ссылками на&nbsp;произведения</p>
+          </div>
+          <div class="card">
+            <span class="card-index">02 • Культурная среда</span>
+            <h3>Библиотекам и&nbsp;культурным центрам</h3>
+            <p>Формат «Живые полки» (QR&#8209;навигация на&nbsp;стеллажах и&nbsp;выставках), контент для&nbsp;экранов в&nbsp;залах и&nbsp;соцсетей учреждения</p>
+          </div>
+          <div class="card">
+            <span class="card-index">03 • Книжный рынок</span>
+            <h3>Издательствам</h3>
+            <p>Серийное производство визуальных тизеров под&nbsp;новинки и&nbsp;переиздания без&nbsp;затрат на&nbsp;съёмочные группы</p>
+          </div>
+          <div class="card">
+            <span class="card-index">04 • Образование</span>
+            <h3>Школам, вузам и&nbsp;образовательным проектам</h3>
+            <p>Готовый дидактический инструмент предтекстовой работы на&nbsp;уроках литературы и&nbsp;РКИ (русского как&nbsp;иностранного), материалы для&nbsp;квизов и&nbsp;дискуссий</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. С чего начать (Три сценария работы с LibTok) — Фон: тёмный графит -->
-    <section id="cooperation" class="band-dark section-pad">
+    <!-- 4. Как это работает (Методология Pre-Reading) — Фон: сланцевый графит -->
+    <section id="how-it-works" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
-          <span class="section-num">С чего начать</span>
-          <h2>Три сценария работы с LibTok</h2>
+          <span class="section-num">Как это работает</span>
+          <h2>Методология Pre-Reading:<br>от&nbsp;клипа к&nbsp;тексту</h2>
+        </div>
+
+        <!-- 2 плашки сверху -->
+        <div class="mechanics-top-grid">
+          <div class="mech-card">
+            <div>
+              <div class="mech-tag">Разрушение стереотипа</div>
+              <h3>«А&nbsp;он совсем не&nbsp;такой!»</h3>
+              <p>Неожиданный визуальный образ героя или&nbsp;несерьёзный анимационный формат ролика снижают барьер обращения к&nbsp;тексту как к&nbsp;сложной классической литературе</p>
+            </div>
+          </div>
+
+          <div class="mech-card">
+            <div>
+              <div class="mech-tag">Эффект сближения</div>
+              <h3>«Оказывается, это про&nbsp;нас»</h3>
+              <p>Знакомые жизненные ситуации, чувства и&nbsp;конфликты обнаруживаются в&nbsp;произведениях прошлых эпох, а&nbsp;герои становятся близкими и&nbsp;понятными современному читателю</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 плашки в один ряд -->
+        <div class="mechanics-bottom-grid">
+          <div class="mech-card">
+            <div>
+              <div class="mech-tag">Визуальная загадка</div>
+              <h3>«Угадай героя по&nbsp;детали»</h3>
+              <p>Зритель считывает эпоху, предмет, жест или&nbsp;интонацию персонажа до&nbsp;появления титров с&nbsp;названием произведения&nbsp;— включается эффект узнавания</p>
+            </div>
+          </div>
+
+          <div class="mech-card">
+            <div>
+              <div class="mech-tag">Культурный код</div>
+              <h3>«Продолжи цитату»</h3>
+              <p>Знакомая фраза помещается в&nbsp;острый визуальный контекст, побуждая зрителя вспомнить первоисточник или&nbsp;проверить себя в&nbsp;комментариях</p>
+            </div>
+          </div>
+
+          <div class="mech-card">
+            <div>
+              <div class="mech-tag">Прерванная кульминация</div>
+              <h3>«Что было дальше?»</h3>
+              <p>Сцена обрывается на&nbsp;пике нравственного выбора героя, формируя дефицит знания и&nbsp;мотив открыть полный текст книги</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Публикации (СМИ и профессиональные издания о нас) — Фон: тёмный графит -->
+    <section id="media" class="band-dark section-pad">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">Публикации</span>
+          <h2>СМИ и&nbsp;профессиональные издания о&nbsp;нас</h2>
         </div>
 
         <div class="grid-3">
-          <div class="card">
-            <span class="card-index">Формат</span>
-            <h3>Видеообложки для книг и серий</h3>
-            <p>Создание вертикальных роликов для каталогов, соцсетей и мероприятий партнёра — от стартового пакета до регулярного выпуска под книжные серии.</p>
+          <article class="card media-card">
+            <div>
+              <div class="media-source">Журнал «Современная библиотека»</div>
+              <div class="media-citation">LibTok: в&nbsp;поиске новых форм книжной коммуникации</div>
+              <p>Статья о&nbsp;методике <em>pre-reading</em> и&nbsp;библиотечных практиках вовлечения молодёжи в&nbsp;чтение</p>
+            </div>
+            <a href="https://modern-lib.ru/assets/upload/journals/2026-2/Ivanchenko.pdf" target="_blank" rel="noopener" class="media-link">Открыть PDF статьи ↗</a>
+          </article>
+
+          <article class="card media-card">
+            <div>
+              <div class="media-source">Журнал «Университетская книга»</div>
+              <div class="media-citation">Проект LibTok: короткие ИИ&#8209;видео для&nbsp;продвижения литературы</div>
+              <p>Материал о&nbsp;применении генеративного ИИ&nbsp;для&nbsp;популяризации литературы и&nbsp;работы с&nbsp;фондами</p>
+            </div>
+            <a href="https://www.unkniga.ru/kultura/proekt-libtok-korotkie-ii-video-dlia-prodvizheniia-literatury.html" target="_blank" rel="noopener" class="media-link">Читать материал ↗</a>
+          </article>
+
+          <article class="card media-card">
+            <div>
+              <div class="media-source">Научно-практический журнал «МИК»</div>
+              <div class="media-citation">От&nbsp;скроллинга к&nbsp;чтению: короткие видеоролики как&nbsp;средство реализации pre-reading</div>
+              <p>Публикация о&nbsp;медиаобразовательном потенциале коротких вертикальных видеоформатов</p>
+            </div>
+            <a href="https://mic.org.ru/vyp/39-3/39-3-ivanchenko.pdf" target="_blank" rel="noopener" class="media-link">Открыть PDF статьи ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Верификация (Опыт пилота и индустриальное признание) — Фон: сланцевый графит -->
+    <section id="pilot" class="band-alt section-pad">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">Верификация</span>
+          <h2>Опыт пилота и&nbsp;индустриальное признание</h2>
+        </div>
+
+        <div class="metrics-bar">
+          <div class="metric-card">
+            <div class="metric-value">60+</div>
+            <div class="metric-desc">выпущенных роликов по&nbsp;произведениям классики XIX–XX&nbsp;веков</div>
           </div>
-          <div class="card">
-            <span class="card-index">Спецпроекты</span>
-            <h3>Совместные культурные и просветительские проекты</h3>
-            <p>Разработка и запуск тематических спецпроектов, книжных кампаний, фестивальных программ и интерактивных форматов в партнёрстве с командой LibTok.</p>
+          <div class="metric-card">
+            <div class="metric-value">100&nbsp;000+</div>
+            <div class="metric-desc">органических просмотров на&nbsp;видеоплатформах и&nbsp;в&nbsp;соцсетях</div>
           </div>
+          <div class="metric-card">
+            <div class="metric-value">50&nbsp;000+</div>
+            <div class="metric-desc">уникальных зрителей на&nbsp;пилотном этапе</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
           <div class="card">
-            <span class="card-index">Экспертиза</span>
-            <h3>Обучение и внедрение формата</h3>
-            <p>Воркшопы и мастер-классы по созданию видеообложек, а также методические материалы по работе с форматом для редакций издательств, педагогов и библиотекарей.</p>
+            <h3>Конкурсы и&nbsp;научная экспертиза</h3>
+            <ul class="recognition-list">
+              <li><strong>Топ&#8209;10 лучших идей</strong> для&nbsp;сферы культуры и&nbsp;креативных индустрий Национального проекта «Нейрофест» (при&nbsp;поддержке ПФКИ и&nbsp;Минкультуры&nbsp;РФ)</li>
+              <li><strong>Топ&#8209;100</strong> Конкурса инноваций в&nbsp;образовании (КИВО&#8209;2025)</li>
+              <li>Научно-методическое сопровождение <strong>Ассоциации специалистов медиаобразования</strong></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Партнёрский контур и&nbsp;профессиональное сообщество</h3>
+            <ul class="recognition-list">
+              <li>Согласованы параметры пилотного тестирования с&nbsp;сервисом <strong>«НЭБ Свет» Российской государственной библиотеки (РГБ)</strong></li>
+              <li>Охват собственного медиаресурса команды для&nbsp;педагогов и&nbsp;библиотекарей&nbsp;— <strong>более 6&nbsp;000&nbsp;специалистов</strong></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. Что ещё важно знать (Ответы на часто задаваемые вопросы) — Фон: сланцевый графит -->
-    <section id="faq" class="band-alt section-pad">
+    <!-- 7. Частые вопросы (FAQ) — Фон: тёмный графит -->
+    <section id="faq" class="band-dark section-pad">
       <div class="container">
         <div class="section-head">
-          <span class="section-num">Что ещё важно знать</span>
-          <h2>Ответы на часто задаваемые вопросы</h2>
+          <span class="section-num">Частые вопросы</span>
+          <h2>Ответы для&nbsp;партнёров</h2>
         </div>
 
         <div class="faq-list">
-          <details class="faq-item">
+          <details class="faq-item" open>
             <summary class="faq-question">
-              Как устроен тестовый запуск?
+              Как устроен пилотный запуск?
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              Мы согласовываем с партнёром фокусную подборку из 3–5 произведений (классика, новинки каталога или книги к тематической дате), разрабатываем сценарные концепции с опорой на методику <em>pre-reading</em> и выпускаем первую серию видеообложек. По итогам запуска оцениваем досмотры, вовлечённость и переходы к тексту книги.
+              Мы согласовываем с&nbsp;партнёром фокусную подборку из&nbsp;3–5&nbsp;произведений (классика, новинки каталога или&nbsp;книги к&nbsp;тематической дате), разрабатываем сценарные концепции с&nbsp;опорой на&nbsp;методику <em>pre-reading</em> и&nbsp;выпускаем тестовую серию роликов. По&nbsp;итогам пилота оцениваем досмотры, вовлечённость и&nbsp;переходы к&nbsp;тексту книги.
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              Что именно получает партнёр в готовом пакете?
+              Что именно получает партнёр в&nbsp;готовом пакете?
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              На каждое произведение передаётся вертикальная видеообложка в формате MP4 (9:16, Full HD) для публикаций в соцсетях и на экранах, статичное превью, готовый текст подводки с вопросом для дискуссии и при необходимости — макет QR-таблички для размещения на книжном стеллаже или выставке.
+              На&nbsp;каждое произведение передаётся вертикальный видеоролик в&nbsp;формате MP4 (9:16, Full&nbsp;HD) для&nbsp;публикаций в&nbsp;соцсетях и&nbsp;на&nbsp;экранах, статичная обложка-превью, готовый текст подводки с&nbsp;вопросом для&nbsp;дискуссии и&nbsp;при&nbsp;необходимости&nbsp;— макет QR&#8209;таблички для&nbsp;размещения на&nbsp;книжном стеллаже или&nbsp;выставке.
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              Как решается вопрос с авторскими правами?
+              Как решается вопрос с&nbsp;авторскими правами?
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              Все видеообложки создаются командой LibTok специально под задачи проекта с использованием лицензионных инструментов генерации изображения и звука, без заимствования чужих фрагментов фильмов или защищённых фонограмм. По договору партнёр получает право официальной публикации и показа материалов на своих площадках, в соцсетях и на мероприятиях.
+              Все видеоролики создаются командой LibTok специально под&nbsp;задачи проекта с&nbsp;использованием лицензионных инструментов генерации изображения и&nbsp;звука, без&nbsp;заимствования чужих фрагментов фильмов или&nbsp;защищённых фонограмм. По&nbsp;договору партнёр получает право официальной публикации и&nbsp;показа материалов на&nbsp;своих площадках, в&nbsp;соцсетях и&nbsp;на&nbsp;мероприятиях.
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              Нужно ли библиотеке или издательству самим писать сценарии?
+              Нужно&nbsp;ли библиотеке или&nbsp;издательству самим писать сценарии?
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              Нет, мы берём производство «под ключ»: от выбора ключевой сцены и написания сценарного триггера до монтажа, озвучки и субтитров. От партнёра нужен только список книг и, при желании, акценты, которые важно подсветить для вашей аудитории.
+              Нет, мы берём производство «под&nbsp;ключ»: от&nbsp;выбора ключевой сцены и&nbsp;написания сценарного триггера до&nbsp;монтажа, озвучки и&nbsp;субтитров. От&nbsp;партнёра нужен только список книг и, при&nbsp;желании, акценты, которые важно подсветить для&nbsp;вашей аудитории.
             </div>
           </details>
 
@@ -1634,45 +1542,68 @@
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              Производство стартового пакета из 3–5 видеообложек занимает в среднем от 7 до 14 рабочих дней с момента утверждения списка произведений — в десятки раз быстрее и дешевле классической постановочной съёмки.
+              Производство пилотного пакета из&nbsp;3–5&nbsp;роликов занимает в&nbsp;среднем от&nbsp;7 до&nbsp;14&nbsp;рабочих дней с&nbsp;момента утверждения списка произведений&nbsp;— в&nbsp;десятки раз быстрее и&nbsp;дешевле классической постановочной съёмки.
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              Как работают «Живые полки» в офлайн-библиотеке?
+              Как работают «Живые полки» в&nbsp;офлайн-библиотеке?
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              Рядом с бумажным изданием на стеллаже или тематической выставке размещается закладка или стикер с QR-кодом. Читатель наводит камеру смартфона, за 20–30 секунд смотрит атмосферную видеообложку книги и сразу принимает решение взять её с полки.
+              Рядом с&nbsp;бумажным изданием на&nbsp;стеллаже или&nbsp;тематической выставке размещается закладка или&nbsp;стикер с&nbsp;QR&#8209;кодом. Читатель наводит камеру смартфона, за&nbsp;20–30&nbsp;секунд смотрит атмосферный видеотизер книги и&nbsp;сразу принимает решение взять её&nbsp;с&nbsp;полки.
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              Не искажает ли формат смысл классической литературы?
+              Не&nbsp;искажает&nbsp;ли ИИ&#8209;формат смысл классической литературы?
               <span class="faq-icon">+</span>
             </summary>
             <div class="faq-answer">
-              Генеративные технологии в проекте — только инструмент визуализации, а не автор смысла. Каждый сценарий проходит редакторскую и методическую проверку: мы не подменяем текст пересказом, а бережно передаём атмосферу, конфликт или деталь произведения, чтобы вызвать у зрителя желание открыть первоисточник.
+              Нейросети в&nbsp;проекте&nbsp;— только инструмент визуализации, а&nbsp;не&nbsp;автор смысла. Каждый сценарий проходит редакторскую и&nbsp;методическую проверку: мы не&nbsp;подменяем текст пересказом, а&nbsp;бережно передаём атмосферу, конфликт или&nbsp;деталь произведения, чтобы вызвать у&nbsp;зрителя желание открыть первоисточник.
             </div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- 9. С кем обсудить детали (Связаться с руководителем проекта) — Фон: тёмный графит -->
-    <section id="partners" class="band-dark section-pad">
+    <!-- 8. Сотрудничество (Сценарии сотрудничества) — Фон: сланцевый графит -->
+    <section id="start" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
-          <span class="section-num">С кем обсудить детали</span>
-          <h2>Связаться с руководителем проекта</h2>
+          <span class="section-num">Сотрудничество</span>
+          <h2>Сценарии сотрудничества</h2>
         </div>
 
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-index">01 · Формат</span>
+            <h3>Видеообложки для&nbsp;книг и&nbsp;серий</h3>
+            <p>Создание вертикальных роликов для&nbsp;каталогов, соцсетей и&nbsp;мероприятий партнёра&nbsp;— от&nbsp;пилотного пакета до&nbsp;регулярного выпуска под&nbsp;книжные серии.</p>
+          </div>
+          <div class="card">
+            <span class="card-index">02 · Спецпроекты</span>
+            <h3>Совместные культурные проекты</h3>
+            <p>Разработка и&nbsp;запуск тематических спецпроектов, книжных кампаний, фестивальных программ и&nbsp;интерактивных форматов в&nbsp;партнёрстве с&nbsp;командой LibTok.</p>
+          </div>
+          <div class="card">
+            <span class="card-index">03 · Экспертиза</span>
+            <h3>Обучение и&nbsp;внедрение формата</h3>
+            <p>Воркшопы и&nbsp;мастер-классы по&nbsp;созданию видеообложек с&nbsp;помощью нейросетей, а&nbsp;также методические материалы по&nbsp;работе с&nbsp;форматом для&nbsp;редакций издательств, педагогов и&nbsp;библиотекарей.</p>
+          </div>
+        </div>
+
+        <!-- Блок «Обсудить сотрудничество» -->
         <div class="contact-panel">
+          <div class="contact-text">
+            <h3>Обсудить сотрудничество</h3>
+            <p>Подберём 3–5&nbsp;книг для&nbsp;тестового запуска, рассчитаем серийный выпуск для&nbsp;издательства или&nbsp;организуем воркшоп для&nbsp;вашей команды.</p>
+          </div>
           <div class="contact-buttons">
-            <a href="https://t.me/Experimenter" target="_blank" rel="noopener" class="btn btn-primary">Написать в Telegram</a>
-            <a href="mailto:idmi@mail.ru?subject=%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20LibTok%20%E2%80%94%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0" onclick="copyEmailAddress()" class="btn btn-outline">Написать на почту</a>
+            <a href="https://t.me/Experimenter" target="_blank" rel="noopener" class="btn btn-primary">Написать в&nbsp;Telegram</a>
+            <a href="mailto:idmi@mail.ru?subject=%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20LibTok%20%E2%80%94%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0" onclick="copyEmailAddress()" class="btn btn-outline">Написать на&nbsp;почту · idmi@mail.ru</a>
           </div>
         </div>
       </div>
@@ -1681,8 +1612,8 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>LibTok — просветительский медиапроект, 2026</div>
-      <div><a href="https://www.soc-edu.ru/" target="_blank" rel="noopener" class="footer-link">АНО «Центр социальных и образовательных инициатив»</a></div>
+      <div>© LibTok&nbsp;— просветительский медиапроект</div>
+      <div><a href="https://www.soc-edu.ru/" target="_blank" rel="noopener" class="footer-link">АНО «Центр социальных и&nbsp;образовательных инициатив»</a></div>
     </div>
   </footer>
 
@@ -1691,135 +1622,38 @@
   <script>
     const formatsData = [
       {
-        genre: "Классика в кадре",
-        title: "Г. Гарсиа Маркес, «Сто лет одиночества»",
+        genre: "Классика в\u00A0кадре",
+        title: "Г.\u00A0Гарсиа Маркес, «Сто лет одиночества»",
         feedTitle: "Лёд, который изменил Макондо",
-        videoSrc: "videos/odinochestvo.mp4",
-        hasOffsetPreview: false,
-        barrier: "Сцена первого чуда в Макондо: через удивление героев перед обычным льдом раскрывается тема памяти, одиночества и столкновения эпох",
-        question: "Память о чуде — это дар или приговор?"
+        embedUrl: "https://vkvideo.ru/video_ext.php?oid=-233875281&id=456239094&hd=2",
+        barrier: "Сцена первого чуда в\u00A0Макондо: через удивление героев перед обычным льдом раскрывается тема памяти, одиночества и\u00A0столкновения эпох",
+        question: "Память о\u00A0чуде\u00A0— это дар или\u00A0приговор?"
       },
       {
         genre: "Визуальная поэзия",
-        title: "Б. Л. Пастернак, «Зимняя ночь» (из романа «Доктор Живаго»)",
-        feedTitle: "Знак надежды или прощания?",
-        videoSrc: "videos/givago.mp4#t=2",
-        hasOffsetPreview: true,
-        barrier: "Через образ зимнего окна, одинокого огонька свечи и человека, пишущего в тишине, ролик передаёт атмосферу ожидания, хрупкости человеческих чувств и тепла среди тревог, а погасшая в финале свеча оставляет ощущение недосказанности",
-        question: "Всегда ли надежда помогает или иногда мешает принять реальность?"
+        title: "Б.\u00A0Л.\u00A0Пастернак, «Зимняя ночь» (из\u00A0романа «Доктор Живаго»)",
+        feedTitle: "Знак надежды или\u00A0прощания?",
+        embedUrl: "https://vkvideo.ru/video_ext.php?oid=-233875281&id=456239093&hd=2",
+        barrier: "Через образ зимнего окна, одинокого огонька свечи и\u00A0человека, пишущего в\u00A0тишине, ролик передаёт атмосферу ожидания, хрупкости человеческих чувств и\u00A0тепла среди тревог, а\u00A0погасшая в\u00A0финале свеча оставляет ощущение недосказанности",
+        question: "Всегда\u00A0ли надежда помогает или\u00A0иногда мешает принять реальность?"
       },
       {
         genre: "Литературный ремикс",
-        title: "Н. В. Гоголь, «Ревизор»",
+        title: "Н.\u00A0В.\u00A0Гоголь, «Ревизор»",
         feedTitle: "Когда хочется произвести впечатление",
-        videoSrc: "videos/hlestakov.mp4#t=2",
-        hasOffsetPreview: true,
-        barrier: "Один обеденный эпизод становится способом познакомиться с характером Хлестакова и интонацией всей комедии. Его восторги и манера говорить показывают, что смешное у Гоголя рождается из самих персонажей",
-        question: "Узнаём ли мы в героях Гоголя себя?"
+        embedUrl: "https://vkvideo.ru/video_ext.php?oid=-230658595&id=456239039&hd=2",
+        barrier: "Один обеденный эпизод становится способом познакомиться с\u00A0характером Хлестакова и\u00A0интонацией всей комедии. Его восторги и\u00A0манера говорить показывают, что смешное у\u00A0Гоголя рождается из\u00A0самих персонажей",
+        question: "Узнаём\u00A0ли мы в\u00A0героях Гоголя себя?"
       },
       {
-        genre: "Сюжеты с подвохом",
-        title: "А. С. Пушкин, «Евгений Онегин»",
+        genre: "Сюжеты с\u00A0подвохом",
+        title: "А.\u00A0С.\u00A0Пушкин, «Евгений Онегин»",
         feedTitle: "Два века спустя. Что изменилось?",
-        videoSrc: "videos/onegin.mp4",
-        hasOffsetPreview: false,
-        barrier: "Ролик предлагает сравнить две эпохи через повседневные действия одного героя и задуматься, изменил ли прогресс человека или только дал ему новые инструменты для старых привычек",
-        question: "Если бы Онегин жил сегодня, он был бы интересным человеком или просто скучающим мажором?"
+        embedUrl: "https://vkvideo.ru/video_ext.php?oid=-230658595&id=456239041&hd=2",
+        barrier: "Ролик предлагает сравнить две эпохи через повседневные действия одного героя и\u00A0задуматься, изменил\u00A0ли прогресс человека или\u00A0только дал ему новые инструменты для&nbsp;старых привычек".replace("&nbsp;", "\u00A0"),
+        question: "Если\u00A0бы Онегин жил сегодня, он был\u00A0бы интересным человеком или\u00A0просто скучающим мажором?"
       }
     ];
-
-    const heroVideo = document.getElementById("hero-teaser-video");
-    const heroPlayBtn = document.getElementById("hero-play-btn");
-    const showcaseVideo = document.getElementById("showcase-video");
-    const showcasePlayBtn = document.getElementById("showcase-play-btn");
-
-    let heroAutoPaused = false;
-    let heroStarted = false;
-    let showcaseAutoPaused = false;
-    let showcaseStarted = false;
-    let currentHasOffsetPreview = false;
-
-    function startHeroTeaser() {
-      if (showcaseVideo && !showcaseVideo.paused) {
-        showcaseVideo.pause();
-        showcaseAutoPaused = false;
-      }
-      if (heroPlayBtn) heroPlayBtn.classList.add("hidden");
-      if (heroVideo) {
-        if (!heroStarted) {
-          heroVideo.currentTime = 0;
-          heroStarted = true;
-        }
-        heroVideo.play().catch(() => {});
-      }
-    }
-
-    function startShowcaseVideo() {
-      if (heroVideo && !heroVideo.paused) {
-        heroVideo.pause();
-        heroAutoPaused = false;
-      }
-      if (showcasePlayBtn) showcasePlayBtn.classList.add("hidden");
-      if (showcaseVideo) {
-        if (!showcaseStarted) {
-          if (currentHasOffsetPreview) {
-            showcaseVideo.currentTime = 0;
-          }
-          showcaseStarted = true;
-        }
-        showcaseVideo.play().catch(() => {});
-      }
-    }
-
-    if (heroVideo) {
-      heroVideo.addEventListener("play", () => {
-        if (heroPlayBtn) heroPlayBtn.classList.add("hidden");
-        heroAutoPaused = false;
-        if (showcaseVideo && !showcaseVideo.paused) {
-          showcaseVideo.pause();
-          showcaseAutoPaused = false;
-        }
-      });
-
-      const teaserObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting && !heroVideo.paused) {
-            heroVideo.pause();
-            heroAutoPaused = true;
-          } else if (entry.isIntersecting && heroAutoPaused) {
-            heroVideo.play().catch(() => {});
-            heroAutoPaused = false;
-          }
-        });
-      }, { threshold: 0.25 });
-
-      teaserObserver.observe(heroVideo);
-    }
-
-    if (showcaseVideo) {
-      showcaseVideo.addEventListener("play", () => {
-        if (showcasePlayBtn) showcasePlayBtn.classList.add("hidden");
-        showcaseAutoPaused = false;
-        if (heroVideo && !heroVideo.paused) {
-          heroVideo.pause();
-          heroAutoPaused = false;
-        }
-      });
-
-      const showcaseObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting && !showcaseVideo.paused) {
-            showcaseVideo.pause();
-            showcaseAutoPaused = true;
-          } else if (entry.isIntersecting && showcaseAutoPaused) {
-            showcaseVideo.play().catch(() => {});
-            showcaseAutoPaused = false;
-          }
-        });
-      }, { threshold: 0.25 });
-
-      showcaseObserver.observe(showcaseVideo);
-    }
 
     function selectFormat(index, btn) {
       const item = formatsData[index];
@@ -1829,19 +1663,9 @@
       document.getElementById("sc-barrier").textContent = item.barrier;
       document.getElementById("sc-question").textContent = item.question;
 
-      currentHasOffsetPreview = item.hasOffsetPreview;
-      showcaseStarted = false;
-
-      if (showcaseVideo) {
-        showcaseVideo.pause();
-        showcaseAutoPaused = false;
-        showcaseVideo.src = item.videoSrc;
-        showcaseVideo.title = "LibTok — " + item.title;
-        showcaseVideo.load();
-      }
-      if (showcasePlayBtn) {
-        showcasePlayBtn.classList.remove("hidden");
-      }
+      const iframe = document.getElementById("showcase-iframe");
+      iframe.src = item.embedUrl;
+      iframe.title = "LibTok — " + item.title;
 
       document.querySelectorAll(".tab-btn").forEach(tab => {
         tab.classList.remove("active");
