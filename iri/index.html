@@ -168,6 +168,7 @@
     .band-dark .mech-card,
     .band-dark .value-card,
     .band-dark .flow-bar,
+    .band-dark .purpose-box,
     .band-dark .faq-item {
       background-color: var(--card-on-dark);
     }
@@ -178,6 +179,7 @@
     .band-alt .mech-card,
     .band-alt .value-card,
     .band-alt .flow-bar,
+    .band-alt .purpose-box,
     .band-alt .faq-item {
       background-color: var(--card-on-alt);
     }
@@ -296,6 +298,33 @@
     .section-pad {
       padding: 56px 0;
       scroll-margin-top: 76px;
+    }
+
+    .purpose-box {
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-warm);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 960px;
+    }
+
+    .purpose-box h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 800;
+      color: var(--accent-white);
+    }
+
+    .purpose-box p {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+    }
+
+    .purpose-goal {
+      color: var(--text-main);
+      font-weight: 600;
     }
 
     .section-head {
@@ -738,7 +767,7 @@
       <ul class="nav-links">
         <li><a href="#about">О проекте</a></li>
         <li><a href="#formats">Видео</a></li>
-        <li><a href="#how-it-works">Методика pre‑reading</a></li>
+        <li><a href="#how-it-works">Методика</a></li>
         <li><a href="#values">Ценности</a></li>
         <li><a href="#media">Публикации</a></li>
         <li><a href="#results">Результаты</a></li>
@@ -747,9 +776,9 @@
       <a href="#formats" class="btn btn-primary btn-sm">Смотреть</a>
     </div>
     <nav class="mobile-quick-nav" aria-label="Быстрая навигация">
+      <a href="#purpose">Цель</a>
       <a href="#formats">Видео</a>
       <a href="#values">Ценности</a>
-      <a href="#results">Результаты</a>
       <a href="#faq">FAQ</a>
     </nav>
   </header>
@@ -762,12 +791,12 @@
           <span class="eyebrow">Просветительский социальный медиапроект</span>
           <h1>От литературного героя — к вечным ценностям</h1>
           <p class="hero-sub">
-            LibTok — просветительский медиапроект, который открывает молодёжи отечественную литературу как часть культурного наследия страны через короткие AI‑видео, помогая увидеть актуальность классических произведений, осмыслить нравственный выбор героев и обратиться к литературным первоисточникам.
+            LibTok знакомит молодёжь с отечественной литературой через короткие AI‑видео, помогая увидеть актуальность классических произведений, заинтересоваться судьбами героев и обратиться к литературным первоисточникам.
           </p>
 
           <div class="hero-cta">
-            <a href="#formats" class="btn btn-primary">Смотреть примеры</a>
-            <a href="#how-it-works" class="btn btn-outline">О методике pre‑reading</a>
+            <a href="#purpose" class="btn btn-primary">Цель кампании</a>
+            <a href="#formats" class="btn btn-outline">Смотреть видео</a>
           </div>
         </div>
 
@@ -798,8 +827,27 @@
       </div>
     </section>
 
+    <!-- Смысловой блок о цели кампании -->
+    <section id="purpose" class="band-alt section-pad">
+      <div class="container">
+        <div class="purpose-box">
+          <span class="section-num">Цель кампании</span>
+          <h2>Для чего мы придумали этот проект?</h2>
+          <p>
+            Отечественная литература — часть культурного наследия и живой памяти страны, пространство разговора о человеческом достоинстве, ответственности, любви к Родине, семье и нравственном выборе. Но для нового поколения классические произведения не всегда становятся естественной частью повседневной культурной жизни.
+          </p>
+          <p>
+            LibTok обращается к молодёжи на понятном ей языке коротких видео. Знакомые эмоции, неожиданные образы и ситуации из литературных произведений помогают увидеть в классике не далёкое прошлое, а истории, вопросы и переживания, близкие современному человеку.
+          </p>
+          <p class="purpose-goal">
+            Главная цель социальной рекламы — привлечь внимание молодёжи к отечественной литературе, пробудить интерес к её героям и смыслам и мотивировать к самостоятельному чтению литературных произведений.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. Описание проекта -->
-    <section id="about" class="band-alt section-pad">
+    <section id="about" class="band-dark section-pad">
       <div class="container">
         <div class="section-head">
           <span class="section-num">О проекте</span>
@@ -820,7 +868,7 @@
           <div class="card">
             <span class="card-index">03</span>
             <h3>Социальная миссия</h3>
-            <p>Приобщение молодёжи к отечественному литературному наследию и осмысление традиционных духовно‑нравственных ценностей через литературу.</p>
+            <p>Приобщение молодёжи к отечественному литературному наследию, бережное отношение к культурной памяти и осмысление традиционных духовно‑нравственных ценностей через литературу.</p>
           </div>
         </div>
 
@@ -831,7 +879,7 @@
     </section>
 
     <!-- 3. Видео -->
-    <section id="formats" class="band-dark section-pad">
+    <section id="formats" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
           <span class="section-num">Видео</span>
@@ -839,7 +887,7 @@
           <p>Примеры коротких роликов, в центре которых — образ героя, конфликт и нравственный выбор.</p>
         </div>
 
-        <div class="tabs-grid" role="tablist" aria-label="Примеры роликов по отечественной классике">
+        <div class="tabs-grid" role="tablist" aria-label="Примеры видео по отечественной классике">
           <button class="tab-btn active" role="tab" id="tab-0" aria-controls="showcase-panel" aria-selected="true" onclick="selectFormat(0, this)">
             <span class="tab-title">Классика в кадре</span>
             <span class="tab-sub">Л. Н. Толстой, «Анна Каренина»</span>
@@ -872,7 +920,7 @@
               type="button"
               id="showcase-play-btn"
               class="video-play-overlay"
-              aria-label="Запустить пример ролика"
+              aria-label="Запустить пример видео"
               onclick="playVideo(showcaseVideo, showcasePlayBtn)">
               <span class="video-play-circle">▶</span>
             </button>
@@ -899,7 +947,7 @@
     </section>
 
     <!-- 4. Методика pre-reading -->
-    <section id="how-it-works" class="band-alt section-pad">
+    <section id="how-it-works" class="band-dark section-pad">
       <div class="container">
         <div class="section-head">
           <span class="section-num">Методика pre‑reading</span>
@@ -945,7 +993,7 @@
     </section>
 
     <!-- 5. Литература как пространство традиционных ценностей -->
-    <section id="values" class="band-dark section-pad">
+    <section id="values" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
           <span class="section-num">Смысловое ядро</span>
@@ -969,8 +1017,8 @@
           <div class="value-card">
             <span class="card-index">03</span>
             <h3>Семья, верность и взаимопомощь</h3>
-            <p>Испытание человеческих отношений в семье, важность доверия и поддержки.</p>
-            <div class="value-example">Пример: И. С. Тургенев, «Отцы и дети»</div>
+            <p>Любовь к близким, верность, утрата и обретение родного человека, готовность принять ответственность за другого.</p>
+            <div class="value-example">Пример: М. А. Шолохов, «Судьба человека»</div>
           </div>
         </div>
 
@@ -992,7 +1040,7 @@
     </section>
 
     <!-- 6. Публикации -->
-    <section id="media" class="band-alt section-pad">
+    <section id="media" class="band-dark section-pad">
       <div class="container">
         <div class="section-head">
           <span class="section-num">Публикации</span>
@@ -1032,7 +1080,7 @@
     </section>
 
     <!-- 7. Результаты проекта -->
-    <section id="results" class="band-dark section-pad">
+    <section id="results" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
           <span class="section-num">Результаты</span>
@@ -1054,7 +1102,7 @@
           </div>
         </div>
         <p class="metrics-note">
-          Совокупные показатели публикаций на цифровых площадках за период реализации проекта (актуальность данных и методику подсчёта с учётом возможного пересечения аудиторий между площадками сверьте в заявке на декабрь 2026 г.).
+          Показатели просмотров и уникальных зрителей рассчитаны по данным аналитики площадок за период реализации проекта.
         </p>
 
         <div class="grid-2">
@@ -1080,7 +1128,7 @@
     </section>
 
     <!-- 8. FAQ -->
-    <section id="faq" class="band-alt section-pad">
+    <section id="faq" class="band-dark section-pad">
       <div class="container">
         <div class="section-head">
           <span class="section-num">Вопросы</span>
@@ -1088,6 +1136,18 @@
         </div>
 
         <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">Для чего проект?</summary>
+            <div class="faq-answer">Чтобы сократить дистанцию между молодёжью и отечественной классикой: короткие ролики по методике <em>pre‑reading</em> задают смысловой импульс и дают повод заглянуть в первоисточник.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Для кого проект?</summary>
+            <div class="faq-answer">Основная аудитория — подростки и молодёжь; дополнительная — преподаватели, родители и работники учреждений культуры, которые могут использовать материалы проекта для знакомства молодых людей с отечественной литературой.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Что мы ожидаем от размещения?</summary>
+            <div class="faq-answer">Мы ожидаем расширения охвата по стране, роста внимания к отечественным произведениям и появления мотивации к самостоятельному чтению — без претензии на гарантированное изменение читательских привычек каждого зрителя.</div>
+          </details>
           <details class="faq-item">
             <summary class="faq-question">Заменяет ли видео чтение книги?</summary>
             <div class="faq-answer">Нет. Ролик — это только входная точка по методике <em>pre‑reading</em>: он вызывает интерес к герою или конфликту и оставляет пространство для самостоятельного чтения.</div>
@@ -1099,10 +1159,6 @@
           <details class="faq-item">
             <summary class="faq-question">Как проект работает с нравственным и ценностным содержанием произведений?</summary>
             <div class="faq-answer">Через ситуации выбора, поступки и переживания героев — без упрощённых оценок и навязывания единственной трактовки.</div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">Для какой аудитории предназначен проект?</summary>
-            <div class="faq-answer">Прежде всего для подростков и молодёжи, активно пользующихся смартфонами и соцсетями, а также для всех, кто хочет по‑новому взглянуть на классику.</div>
           </details>
         </div>
       </div>

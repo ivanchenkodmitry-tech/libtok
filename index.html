@@ -66,6 +66,7 @@
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
+      --header-height: 68px;
     }
 
     * {
@@ -90,6 +91,15 @@
       text-wrap: balance;
     }
 
+    section[id] {
+      scroll-margin-top: calc(var(--header-height) + 20px);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-warm);
+      outline-offset: 3px;
+    }
+
     .container {
       width: 100%;
       max-width: 1160px;
@@ -111,8 +121,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      overflow: hidden;
+      min-height: var(--header-height);
       gap: 16px;
     }
 
@@ -120,7 +129,6 @@
       display: inline-flex;
       align-items: center;
       text-decoration: none;
-      height: 100%;
       flex-shrink: 0;
     }
 
@@ -133,7 +141,8 @@
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 18px;
       list-style: none;
     }
 
@@ -272,7 +281,6 @@
       max-width: 620px;
     }
 
-    /* Две компактные колонки принципов в Hero */
     .hero-principles {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -307,7 +315,7 @@
       gap: 12px;
     }
 
-    /* Реалистичный смартфон с наклоном вправо */
+    /* Смартфон */
     .hero-phone-wrap {
       display: flex;
       justify-content: center;
@@ -315,57 +323,25 @@
     }
 
     .iphone-mockup {
-      width: 276px;
-      border-radius: 40px;
-      padding: 9px;
+      width: 288px;
+      border-radius: 42px;
+      padding: 10px;
       background: linear-gradient(145deg, #2D2D37 0%, #121217 100%);
       border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        16px 24px 52px rgba(0, 0, 0, 0.85),
-        inset 0 0 0 2px #09090C;
-      transform: rotate(3.2deg);
-      transition: transform 0.35s ease;
-    }
-
-    .iphone-mockup:hover {
-      transform: rotate(0deg);
+      box-shadow: 18px 28px 60px rgba(0, 0, 0, 0.85), inset 0 0 0 2px #09090C;
     }
 
     .iphone-screen {
-      border-radius: 31px;
+      border-radius: 33px;
       background: #070709;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      position: relative;
-    }
-
-    .iphone-statusbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 18px 5px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      background: #070709;
-      position: relative;
-    }
-
-    .iphone-notch {
-      width: 80px;
-      height: 15px;
-      background: #000;
-      border-radius: 999px;
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      top: 7px;
     }
 
     .iphone-video {
       width: 100%;
-      aspect-ratio: 9 / 15;
+      aspect-ratio: 9 / 16;
       background: #050507;
       position: relative;
     }
@@ -376,6 +352,39 @@
       object-fit: cover;
       display: block;
       background: #050507;
+    }
+
+    .iphone-dock {
+      padding: 8px 12px 10px;
+      background: #0B0B0F;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: center;
+    }
+
+    .dock-btn {
+      width: 40px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .dock-btn:hover {
+      background: #FFFFFF;
+      color: #0D0D11;
+      border-color: #FFFFFF;
+    }
+
+    .dock-btn svg {
+      width: 18px;
+      height: 18px;
     }
 
     /* Крупная кнопка Play поверх видеоплееров */
@@ -425,39 +434,6 @@
       pointer-events: none;
     }
 
-.iphone-dock {
-      padding: 8px 12px 12px;
-      background: #0B0B0F;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      justify-content: center;
-    }
-
-    .dock-btn {
-      width: 44px;
-      height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.05);
-      color: #FFFFFF;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-
-    .dock-btn:hover {
-      background: #FFFFFF;
-      color: #0D0D11;
-      border-color: #FFFFFF;
-    }
-
-    .dock-btn svg {
-      width: 20px;
-      height: 20px;
-    }
-
     /* Общие отступы секций */
     .section-pad {
       padding: 56px 0;
@@ -489,11 +465,6 @@
 
     .section-head h2:last-child {
       margin-bottom: 0;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
     }
 
     .grid-3 {
@@ -546,7 +517,7 @@
       line-height: 1.5;
     }
 
-    /* 2. Витрина (4 карточки в один ряд) */
+    /* 2. Витрина (4 кнопки переключения) */
     .tabs-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -708,11 +679,7 @@
       color: var(--accent-white);
     }
 
-    .showcase-cta-row {
-      margin-top: 2px;
-    }
-
-    /* Раздел «Методика Pre-Reading: от ролика к тексту» */
+    /* Методика Pre-Reading */
     .mechanics-top-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -730,7 +697,6 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       padding: 19px 22px;
-      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -754,7 +720,7 @@
       line-height: 1.5;
     }
 
-    /* Раздел «Площадки и статистика проекта» */
+    /* Площадки и статистика */
     .channels-box {
       background: var(--card-on-alt);
       border: 1px solid var(--border-strong);
@@ -862,7 +828,7 @@
       line-height: 1.55;
     }
 
-    /* СМИ о нас */
+    /* СМИ */
     .media-card {
       display: flex;
       flex-direction: column;
@@ -896,7 +862,7 @@
       border-color: var(--accent-white);
     }
 
-    /* FAQ Аккордеон */
+    /* FAQ */
     .faq-list {
       display: flex;
       flex-direction: column;
@@ -945,8 +911,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0;
-      color: transparent;
       flex-shrink: 0;
       transition: transform 0.25s ease, border-color 0.2s;
     }
@@ -977,15 +941,14 @@
     }
 
     .faq-answer {
-      padding: 0 20px 18px;
+      padding: 12px 20px 18px;
       color: var(--text-muted);
       font-size: 0.92rem;
       line-height: 1.55;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding-top: 12px;
     }
 
-    /* Блок «Контакты» */
+    /* Контакты */
     .contact-panel {
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
@@ -1032,7 +995,6 @@
       border-color: var(--accent-white);
     }
 
-    /* Уведомление о копировании email */
     .copy-toast {
       position: fixed;
       bottom: 24px;
@@ -1060,12 +1022,7 @@
     @media (max-width: 1024px) {
       .nav {
         flex-wrap: wrap;
-        height: auto;
         padding: 10px 0;
-        overflow: visible;
-      }
-      .logo {
-        height: 50px;
       }
       .logo img {
         height: 34px;
@@ -1074,6 +1031,7 @@
         order: 3;
         width: 100%;
         overflow-x: auto;
+        flex-wrap: nowrap;
         padding: 8px 0 4px;
         border-top: 1px solid var(--border-subtle);
         gap: 16px;
@@ -1103,9 +1061,6 @@
       .metrics-bar {
         grid-template-columns: 1fr;
       }
-      .iphone-mockup {
-        transform: none;
-      }
       .showcase-box {
         grid-template-columns: 1fr;
       }
@@ -1129,11 +1084,15 @@
       .tabs-grid {
         grid-template-columns: 1fr;
       }
-      .showcase-cta-row .btn {
-        white-space: normal;
-        text-align: center;
-        line-height: 1.3;
-        padding: 10px 18px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
       }
     }
   </style>
@@ -1160,7 +1119,7 @@
         <img src="logo.png" alt="LibTok">
       </a>
       <ul class="nav-links">
-        <li><a href="#formats">Витрина</a></li>
+        <li><a href="#formats">Видео</a></li>
         <li><a href="#usage">Использование</a></li>
         <li><a href="#how-it-works">Методика</a></li>
         <li><a href="#media">Публикации</a></li>
@@ -1176,7 +1135,7 @@
   </header>
 
   <main>
-    <!-- 1. Первый экран (Hero) — Фон: тёмный графит -->
+    <!-- 1. HERO -->
     <section class="band-dark hero-section">
       <div class="container hero-grid">
         <div>
@@ -1204,19 +1163,14 @@
           </div>
         </div>
 
-        <!-- Реалистичный смартфон с наклоном вправо -->
         <div class="hero-phone-wrap">
           <div class="iphone-mockup">
             <div class="iphone-screen">
-              <div class="iphone-statusbar">
-                <span>22:15</span>
-                <div class="iphone-notch"></div>
-                <span>5G • 100%</span>
-              </div>
               <div class="iphone-video">
                 <video
                   id="hero-teaser-video"
                   src="videos/treyler.mp4#t=2.5"
+                  poster="videos/posters/treyler.jpg"
                   controls
                   playsinline
                   preload="metadata"
@@ -1229,14 +1183,14 @@
                   aria-label="Запустить тизер LibTok"
                   onclick="startHeroTeaser()">
                   <span class="video-play-circle">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <polygon points="6 4 20 12 6 20 6 4"/>
                     </svg>
                   </span>
                 </button>
               </div>
-<div class="iphone-dock">
-                <a href="https://vk.com/libtok" target="_blank" rel="noopener" class="dock-btn" aria-label="VK" title="VK">
+              <div class="iphone-dock">
+                <a href="https://vk.com/libtok" target="_blank" rel="noopener" class="dock-btn" aria-label="Открыть видео в ВК" title="Открыть видео в ВК">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2h-2V6H6v12h4v2H6a2 2 0 0 1-2-2V6zm8 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-7zm4.2 1.4v3.2l2.8-1.6-2.8-1.6z"/>
                   </svg>
@@ -1248,7 +1202,7 @@
       </div>
     </section>
 
-    <!-- 2. Как это выглядит (Литература в движении) — Фон: сланцевый графит -->
+    <!-- 2. Видео / Витрина -->
     <section id="formats" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
@@ -1256,10 +1210,10 @@
           <h2>Литература в&nbsp;движении</h2>
         </div>
 
-        <div class="tabs-grid" role="tablist">
-          <button class="tab-btn active" role="tab" aria-selected="true" onclick="selectFormat(0, this)">
+        <div class="tabs-grid">
+          <button type="button" class="tab-btn active" aria-pressed="true" onclick="selectFormat(0, this)">
             <span class="tab-play-badge">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </span>
             <span class="tab-text">
               <span class="tab-title">Классика в&nbsp;кадре</span>
@@ -1267,9 +1221,9 @@
             </span>
           </button>
 
-          <button class="tab-btn" role="tab" aria-selected="false" onclick="selectFormat(1, this)">
+          <button type="button" class="tab-btn" aria-pressed="false" onclick="selectFormat(1, this)">
             <span class="tab-play-badge">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </span>
             <span class="tab-text">
               <span class="tab-title">Визуальная поэзия</span>
@@ -1277,9 +1231,9 @@
             </span>
           </button>
 
-          <button class="tab-btn" role="tab" aria-selected="false" onclick="selectFormat(2, this)">
+          <button type="button" class="tab-btn" aria-pressed="false" onclick="selectFormat(2, this)">
             <span class="tab-play-badge">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </span>
             <span class="tab-text">
               <span class="tab-title">Литературный ремикс</span>
@@ -1287,9 +1241,9 @@
             </span>
           </button>
 
-          <button class="tab-btn" role="tab" aria-selected="false" onclick="selectFormat(3, this)">
+          <button type="button" class="tab-btn" aria-pressed="false" onclick="selectFormat(3, this)">
             <span class="tab-play-badge">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </span>
             <span class="tab-text">
               <span class="tab-title">Сюжеты с&nbsp;подвохом</span>
@@ -1303,6 +1257,7 @@
             <video
               id="showcase-video"
               src="videos/odinochestvo.mp4"
+              poster="videos/posters/odinochestvo.jpg"
               controls
               playsinline
               preload="metadata"
@@ -1315,7 +1270,7 @@
               aria-label="Запустить видеообложку"
               onclick="startShowcaseVideo()">
               <span class="video-play-circle">
-                <svg viewBox="0 0 24 24" fill="currentColor">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <polygon points="6 4 20 12 6 20 6 4"/>
                 </svg>
               </span>
@@ -1342,16 +1297,12 @@
               <div class="meta-block-label">Вопрос для&nbsp;обсуждения</div>
               <p id="sc-question">Память о&nbsp;чуде&nbsp;— это дар или&nbsp;приговор?</p>
             </div>
-
-            <div class="showcase-cta-row">
-              <a href="#contacts" class="btn btn-outline btn-sm">Запросить демо-ролик по&nbsp;вашей книге&nbsp;→</a>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Где и как использовать — Фон: тёмный графит -->
+    <!-- 3. Использование -->
     <section id="usage" class="band-dark section-pad">
       <div class="container">
         <div class="section-head">
@@ -1383,7 +1334,7 @@
       </div>
     </section>
 
-    <!-- 4. Как это работает (Методика Pre-Reading) — Фон: сланцевый графит -->
+    <!-- 4. Методика Pre-Reading -->
     <section id="how-it-works" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
@@ -1391,7 +1342,6 @@
           <h2>Методика Pre-Reading:<br>от&nbsp;ролика к&nbsp;тексту</h2>
         </div>
 
-        <!-- 2 плашки сверху -->
         <div class="mechanics-top-grid">
           <div class="mech-card">
             <div>
@@ -1410,7 +1360,6 @@
           </div>
         </div>
 
-        <!-- 3 плашки в один ряд -->
         <div class="mechanics-bottom-grid">
           <div class="mech-card">
             <div>
@@ -1439,7 +1388,7 @@
       </div>
     </section>
 
-    <!-- 5. Что о нас пишут (СМИ и профессиональные издания о проекте) — Фон: тёмный графит -->
+    <!-- 5. Публикации -->
     <section id="media" class="band-dark section-pad">
       <div class="container">
         <div class="section-head">
@@ -1478,7 +1427,7 @@
       </div>
     </section>
 
-    <!-- 6. Где смотреть выпуски (Площадки и статистика проекта) — Фон: сланцевый графит -->
+    <!-- 6. Площадки и статистика -->
     <section id="platforms" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
@@ -1490,27 +1439,27 @@
           <div class="channels-title">Официальные каналы LibTok</div>
           <div class="channels-links">
             <a href="https://vk.com/libtok" target="_blank" rel="noopener" class="channel-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9l6 6-6 6"/><path d="M4 4v7a4 4 0 0 0 4 4h11"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 9l6 6-6 6"/><path d="M4 4v7a4 4 0 0 0 4 4h11"/></svg>
               ВКонтакте ↗
             </a>
             <a href="https://www.youtube.com/@Lib_Tok" target="_blank" rel="noopener" class="channel-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               YouTube ↗
             </a>
             <a href="https://vkvideo.ru/@libtok" target="_blank" rel="noopener" class="channel-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
               VK Видео ↗
             </a>
             <a href="https://rutube.ru/u/libtok/" target="_blank" rel="noopener" class="channel-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
               RuTube ↗
             </a>
             <a href="https://dzen.ru/libtok" target="_blank" rel="noopener" class="channel-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>
               Дзен ↗
             </a>
             <a href="https://max.ru/channel_libtok" target="_blank" rel="noopener" class="channel-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               MAX ↗
             </a>
           </div>
@@ -1540,7 +1489,7 @@
       </div>
     </section>
 
-    <!-- 7. С чего начать (Три сценария работы с LibTok) — Фон: тёмный графит -->
+    <!-- 7. Партнёрам -->
     <section id="cooperation" class="band-dark section-pad">
       <div class="container">
         <div class="section-head">
@@ -1568,7 +1517,7 @@
       </div>
     </section>
 
-    <!-- 8. Что ещё важно знать (Ответы на часто задаваемые вопросы) — Фон: сланцевый графит -->
+    <!-- 8. FAQ -->
     <section id="faq" class="band-alt section-pad">
       <div class="container">
         <div class="section-head">
@@ -1580,7 +1529,7 @@
           <details class="faq-item">
             <summary class="faq-question">
               Как устроен тестовый запуск?
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               Мы согласовываем с&nbsp;партнёром фокусную подборку из&nbsp;3–5&nbsp;произведений (классика, новинки каталога или&nbsp;книги к&nbsp;тематической дате), разрабатываем сценарные концепции с&nbsp;опорой на&nbsp;методику <em>pre-reading</em> и&nbsp;выпускаем первую серию видеообложек. По&nbsp;итогам запуска оцениваем досмотры, вовлечённость и&nbsp;переходы к&nbsp;тексту книги.
@@ -1590,7 +1539,7 @@
           <details class="faq-item">
             <summary class="faq-question">
               Что именно получает партнёр в&nbsp;готовом пакете?
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               На&nbsp;каждое произведение передаётся вертикальная видеообложка в&nbsp;формате MP4 (9:16, Full&nbsp;HD) для&nbsp;публикаций в&nbsp;соцсетях и&nbsp;на&nbsp;экранах, статичное превью, готовый текст подводки с&nbsp;вопросом для&nbsp;дискуссии и&nbsp;при&nbsp;необходимости&nbsp;— макет QR&#8209;таблички для&nbsp;размещения на&nbsp;книжном стеллаже или&nbsp;выставке.
@@ -1600,7 +1549,7 @@
           <details class="faq-item">
             <summary class="faq-question">
               Как решается вопрос с&nbsp;авторскими правами?
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               Все видеообложки создаются командой LibTok специально под&nbsp;задачи проекта с&nbsp;использованием лицензионных инструментов генерации изображения и&nbsp;звука, без&nbsp;заимствования чужих фрагментов фильмов или&nbsp;защищённых фонограмм. По&nbsp;договору партнёр получает право официальной публикации и&nbsp;показа материалов на&nbsp;своих площадках, в&nbsp;соцсетях и&nbsp;на&nbsp;мероприятиях.
@@ -1610,7 +1559,7 @@
           <details class="faq-item">
             <summary class="faq-question">
               Нужно&nbsp;ли библиотеке или&nbsp;издательству самим писать сценарии?
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               Нет, мы берём производство «под&nbsp;ключ»: от&nbsp;выбора ключевой сцены и&nbsp;написания сценарного триггера до&nbsp;монтажа, озвучки и&nbsp;субтитров. От&nbsp;партнёра нужен только список книг и, при&nbsp;желании, акценты, которые важно подсветить для&nbsp;вашей аудитории.
@@ -1620,7 +1569,7 @@
           <details class="faq-item">
             <summary class="faq-question">
               Сколько времени занимает создание роликов?
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               Производство стартового пакета из&nbsp;3–5&nbsp;видеообложек занимает в&nbsp;среднем от&nbsp;7 до&nbsp;14&nbsp;рабочих дней с&nbsp;момента утверждения списка произведений&nbsp;— в&nbsp;десятки раз быстрее и&nbsp;дешевле классической постановочной съёмки.
@@ -1630,7 +1579,7 @@
           <details class="faq-item">
             <summary class="faq-question">
               Как работают «Живые полки» в&nbsp;офлайн-библиотеке?
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               Рядом с&nbsp;бумажным изданием на&nbsp;стеллаже или&nbsp;тематической выставке размещается закладка или&nbsp;стикер с&nbsp;QR&#8209;кодом. Читатель наводит камеру смартфона, за&nbsp;20–30&nbsp;секунд смотрит атмосферную видеообложку книги и&nbsp;сразу принимает решение взять её с&nbsp;полки.
@@ -1640,7 +1589,7 @@
           <details class="faq-item">
             <summary class="faq-question">
               Не&nbsp;искажает&nbsp;ли формат смысл классической литературы?
-              <span class="faq-icon">+</span>
+              <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
               Генеративные технологии в&nbsp;проекте&nbsp;— только инструмент визуализации, а&nbsp;не&nbsp;автор смысла. Каждый сценарий проходит редакторскую и&nbsp;методическую проверку: мы не&nbsp;подменяем текст пересказом, а&nbsp;бережно передаём атмосферу, конфликт или&nbsp;деталь произведения, чтобы вызвать у&nbsp;зрителя желание открыть первоисточник.
@@ -1650,7 +1599,7 @@
       </div>
     </section>
 
-    <!-- 9. С кем обсудить детали (Связаться с руководителем проекта) — Фон: тёмный графит -->
+    <!-- 9. Контакты -->
     <section id="contacts" class="band-dark section-pad">
       <div class="container">
         <div class="section-head">
@@ -1675,7 +1624,7 @@
     </div>
   </footer>
 
-  <div id="copy-toast" class="copy-toast">Адрес idmi@mail.ru скопирован</div>
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Адрес idmi@mail.ru скопирован</div>
 
   <script>
     const formatsData = [
@@ -1684,7 +1633,8 @@
         title: "Г.\u00A0Гарсиа Маркес, «Сто лет одиночества»",
         feedTitle: "Лёд, который изменил Макондо",
         videoSrc: "videos/odinochestvo.mp4",
-        hasOffsetPreview: false,
+        posterSrc: "videos/posters/odinochestvo.jpg",
+        previewTime: 0,
         barrier: "Сцена первого чуда в\u00A0Макондо: через удивление героев перед обычным льдом раскрывается тема памяти, одиночества и\u00A0столкновения эпох",
         question: "Память о\u00A0чуде\u00A0— это дар или\u00A0приговор?"
       },
@@ -1693,7 +1643,8 @@
         title: "Б.\u00A0Л.\u00A0Пастернак, «Зимняя ночь» (из\u00A0романа «Доктор Живаго»)",
         feedTitle: "Знак надежды или\u00A0прощания?",
         videoSrc: "videos/givago.mp4#t=2",
-        hasOffsetPreview: true,
+        posterSrc: "videos/posters/givago.jpg",
+        previewTime: 2,
         barrier: "Через образ зимнего окна, одинокого огонька свечи и\u00A0человека, пишущего в\u00A0тишине, ролик передаёт атмосферу ожидания, хрупкости человеческих чувств и\u00A0тепла среди тревог, а\u00A0погасшая в\u00A0финале свеча оставляет ощущение недосказанности",
         question: "Всегда\u00A0ли надежда помогает или\u00A0иногда мешает принять реальность?"
       },
@@ -1702,7 +1653,8 @@
         title: "Н.\u00A0В.\u00A0Гоголь, «Ревизор»",
         feedTitle: "Когда хочется произвести впечатление",
         videoSrc: "videos/hlestakov.mp4#t=2",
-        hasOffsetPreview: true,
+        posterSrc: "videos/posters/hlestakov.jpg",
+        previewTime: 2,
         barrier: "Один обеденный эпизод становится способом познакомиться с\u00A0характером Хлестакова и\u00A0интонацией всей комедии. Его восторги и\u00A0манера говорить показывают, что смешное у\u00A0Гоголя рождается из\u00A0самих персонажей",
         question: "Узнаём\u00A0ли мы в\u00A0героях Гоголя себя?"
       },
@@ -1711,7 +1663,8 @@
         title: "А.\u00A0С.\u00A0Пушкин, «Евгений Онегин»",
         feedTitle: "Два века спустя. Что изменилось?",
         videoSrc: "videos/onegin.mp4",
-        hasOffsetPreview: false,
+        posterSrc: "videos/posters/onegin.jpg",
+        previewTime: 0,
         barrier: "Ролик предлагает сравнить две эпохи через повседневные действия одного героя и\u00A0задуматься, изменил\u00A0ли прогресс человека или\u00A0только дал ему новые инструменты для\u00A0старых привычек",
         question: "Если\u00A0бы Онегин жил сегодня, он был\u00A0бы интересным человеком или\u00A0просто скучающим мажором?"
       }
@@ -1723,22 +1676,40 @@
     const showcasePlayBtn = document.getElementById("showcase-play-btn");
 
     let heroAutoPaused = false;
-    let heroStarted = false;
     let showcaseAutoPaused = false;
-    let showcaseStarted = false;
-    let currentHasOffsetPreview = false;
+    let activeFormatIndex = 0;
+
+    function syncOverlay(video, btn) {
+      if (!video || !btn) return;
+      if (video.paused || video.ended) {
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    }
+
+    function applyPreviewOffset(video, offsetSeconds) {
+      if (!video || !offsetSeconds) return;
+      const seek = () => {
+        try {
+          if (video.currentTime < offsetSeconds - 0.25) {
+            video.currentTime = offsetSeconds;
+          }
+        } catch (_) {}
+      };
+      if (video.readyState >= 1) {
+        seek();
+      } else {
+        video.addEventListener("loadedmetadata", seek, { once: true });
+      }
+    }
 
     function startHeroTeaser() {
       if (showcaseVideo && !showcaseVideo.paused) {
         showcaseVideo.pause();
         showcaseAutoPaused = false;
       }
-      if (heroPlayBtn) heroPlayBtn.classList.add("hidden");
       if (heroVideo) {
-        if (!heroStarted) {
-          heroVideo.currentTime = 0;
-          heroStarted = true;
-        }
         heroVideo.play().catch(() => {});
       }
     }
@@ -1748,69 +1719,79 @@
         heroVideo.pause();
         heroAutoPaused = false;
       }
-      if (showcasePlayBtn) showcasePlayBtn.classList.add("hidden");
       if (showcaseVideo) {
-        if (!showcaseStarted) {
-          if (currentHasOffsetPreview) {
-            showcaseVideo.currentTime = 0;
-          }
-          showcaseStarted = true;
-        }
         showcaseVideo.play().catch(() => {});
       }
     }
 
-    if (heroVideo) {
-      heroVideo.addEventListener("play", () => {
-        if (heroPlayBtn) heroPlayBtn.classList.add("hidden");
-        heroAutoPaused = false;
-        if (showcaseVideo && !showcaseVideo.paused) {
-          showcaseVideo.pause();
-          showcaseAutoPaused = false;
+    function bindVideoEvents(video, btn, otherVideo, setOtherAutoPaused, getAutoPaused, setAutoPaused) {
+      if (!video) return;
+
+      video.addEventListener("play", () => {
+        syncOverlay(video, btn);
+        setAutoPaused(false);
+        if (otherVideo && !otherVideo.paused) {
+          otherVideo.pause();
+          setOtherAutoPaused(false);
         }
       });
 
-      const teaserObserver = new IntersectionObserver((entries) => {
+      video.addEventListener("pause", () => syncOverlay(video, btn));
+      video.addEventListener("ended", () => {
+        setAutoPaused(false);
+        syncOverlay(video, btn);
+      });
+
+      const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting && !heroVideo.paused) {
-            heroVideo.pause();
-            heroAutoPaused = true;
-          } else if (entry.isIntersecting && heroAutoPaused) {
-            heroVideo.play().catch(() => {});
-            heroAutoPaused = false;
+          if (!entry.isIntersecting && !video.paused) {
+            video.pause();
+            setAutoPaused(true);
+          } else if (entry.isIntersecting && getAutoPaused()) {
+            video.play().catch(() => {});
+            setAutoPaused(false);
           }
         });
       }, { threshold: 0.25 });
 
-      teaserObserver.observe(heroVideo);
+      observer.observe(video);
     }
 
-    if (showcaseVideo) {
-      showcaseVideo.addEventListener("play", () => {
-        if (showcasePlayBtn) showcasePlayBtn.classList.add("hidden");
-        showcaseAutoPaused = false;
-        if (heroVideo && !heroVideo.paused) {
-          heroVideo.pause();
-          heroAutoPaused = false;
-        }
-      });
+    bindVideoEvents(
+      heroVideo,
+      heroPlayBtn,
+      showcaseVideo,
+      (v) => { showcaseAutoPaused = v; },
+      () => heroAutoPaused,
+      (v) => { heroAutoPaused = v; }
+    );
 
-      const showcaseObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting && !showcaseVideo.paused) {
-            showcaseVideo.pause();
-            showcaseAutoPaused = true;
-          } else if (entry.isIntersecting && showcaseAutoPaused) {
-            showcaseVideo.play().catch(() => {});
-            showcaseAutoPaused = false;
-          }
-        });
-      }, { threshold: 0.25 });
+    bindVideoEvents(
+      showcaseVideo,
+      showcasePlayBtn,
+      heroVideo,
+      (v) => { heroAutoPaused = v; },
+      () => showcaseAutoPaused,
+      (v) => { showcaseAutoPaused = v; }
+    );
 
-      showcaseObserver.observe(showcaseVideo);
-    }
+    applyPreviewOffset(heroVideo, 2.5);
+    applyPreviewOffset(showcaseVideo, formatsData[0].previewTime);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) return;
+      if (heroVideo && !heroVideo.paused) {
+        heroVideo.pause();
+        heroAutoPaused = true;
+      }
+      if (showcaseVideo && !showcaseVideo.paused) {
+        showcaseVideo.pause();
+        showcaseAutoPaused = true;
+      }
+    });
 
     function selectFormat(index, btn) {
+      activeFormatIndex = index;
       const item = formatsData[index];
       document.getElementById("sc-genre").textContent = item.genre;
       document.getElementById("sc-title").textContent = item.title;
@@ -1818,37 +1799,35 @@
       document.getElementById("sc-barrier").textContent = item.barrier;
       document.getElementById("sc-question").textContent = item.question;
 
-      currentHasOffsetPreview = item.hasOffsetPreview;
-      showcaseStarted = false;
-
       if (showcaseVideo) {
         showcaseVideo.pause();
         showcaseAutoPaused = false;
+        showcaseVideo.poster = item.posterSrc;
         showcaseVideo.src = item.videoSrc;
         showcaseVideo.title = "LibTok — " + item.title;
         showcaseVideo.load();
-      }
-      if (showcasePlayBtn) {
-        showcasePlayBtn.classList.remove("hidden");
+        applyPreviewOffset(showcaseVideo, item.previewTime);
+        syncOverlay(showcaseVideo, showcasePlayBtn);
       }
 
-      document.querySelectorAll(".tab-btn").forEach(tab => {
+      document.querySelectorAll(".tab-btn").forEach((tab) => {
         tab.classList.remove("active");
-        tab.setAttribute("aria-selected", "false");
+        tab.setAttribute("aria-pressed", "false");
       });
       btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
+      btn.setAttribute("aria-pressed", "true");
     }
 
     function copyEmailAddress() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText("idmi@mail.ru").catch(() => {});
-      }
-      const toast = document.getElementById("copy-toast");
-      toast.classList.add("show");
-      setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2600);
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText("idmi@mail.ru").then(() => {
+        const toast = document.getElementById("copy-toast");
+        if (!toast) return;
+        toast.classList.add("show");
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2600);
+      }).catch(() => {});
     }
   </script>
 </body>
