@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0D0D11" />
-  <title>LibTok — отечественная классика в движении</title>
-  <meta name="description" content="Короткие ролики по мотивам русской классики. Разборы произведений и интересные факты в сообществе ВК." />
+  <title>LibTok — книги, которые ближе, чем кажутся</title>
+  <meta name="description" content="Короткие видео по мотивам русской классики. Разборы произведений и интересные факты в сообществе ВК." />
   <link rel="canonical" href="https://libtok.ru/iri/" />
   <link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -137,7 +137,7 @@
       color: var(--text-muted);
       font-size: 17px;
       font-weight: 500;
-      max-width: 64ch;
+      max-width: 66ch;
     }
 
     .hero-actions {
@@ -170,7 +170,6 @@
       border-color: var(--border-ui);
     }
 
-    /* Вкладки */
     .tabs {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -209,7 +208,6 @@
     }
     .tab[aria-selected="true"] .tab-title { color: #4A4A58; }
 
-    /* Сцена: видео слева, описание справа по центру */
     .stage {
       background: var(--surface-dark);
       border: 1px solid var(--border-ui);
@@ -221,6 +219,7 @@
       align-items: center;
     }
     .video-box {
+      position: relative;
       aspect-ratio: 9 / 16;
       border-radius: var(--r-md);
       overflow: hidden;
@@ -232,6 +231,23 @@
       height: 100%;
       object-fit: cover;
     }
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      background: var(--bg-alt);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .video-fallback.is-visible { display: flex; }
+    .video-fallback .btn { min-height: 38px; padding: 8px 16px; font-size: 13px; }
+
     .stage-body {
       display: flex;
       flex-direction: column;
@@ -300,7 +316,6 @@
     }
     .stage-hint { font-size: 14px; color: var(--text-muted); }
 
-    /* Площадки */
     .hub {
       background: var(--surface-dark);
       border: 1px solid var(--border-ui);
@@ -321,7 +336,7 @@
     }
     .hub ul { margin: 0; padding-left: 20px; color: var(--text-muted); }
     .hub li + li { margin-top: 8px; }
-    .hub-actions { display: flex; justify-content: flex-end; }
+    .hub-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 
     .channels {
       display: grid;
@@ -344,7 +359,6 @@
     .channel-desc { margin: 0; color: var(--text-muted); font-size: 15px; }
     .channel-link { font-size: 14px; font-weight: 800; color: var(--accent-warm); }
 
-    /* Ценности */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -444,10 +458,10 @@
   <main id="top">
     <section id="stage">
       <div class="container">
-        <h1>Отечественная классика в движении</h1>
+        <h1>Книги, которые ближе,<br />чем кажутся</h1>
         <div class="accent-rule" aria-hidden="true"></div>
         <p class="lead">
-          Короткие ролики, в центре которых образ героя, конфликт и нравственный выбор. Повод остановиться и открыть книгу.
+          Короткие видео — это возможность взглянуть на литературное произведение через его героев, события и художественные детали. Они знакомят с историей, оставляя пространство для самостоятельного знакомства с книгой
         </p>
 
         <div class="hero-actions">
@@ -459,7 +473,12 @@
 
         <div class="stage">
           <div class="video-box">
-            <video id="sceneVideo" controls playsinline preload="auto"></video>
+            <video id="sceneVideo" controls playsinline preload="metadata"></video>
+            <div class="video-fallback" id="videoFallback" role="status">
+              <span id="fallbackText">Видео временно недоступно в плеере</span>
+              <button class="btn btn-ghost" type="button" id="retryVideoBtn">Повторить</button>
+              <a class="btn btn-primary" href="https://vk.com/libtok" target="_blank" rel="noopener noreferrer">Смотреть в ВК</a>
+            </div>
           </div>
 
           <div class="stage-body">
@@ -496,7 +515,7 @@
       <div class="container">
         <h2>Площадки проекта</h2>
         <p class="lead">
-          Лента выпусков, разборы произведений и дополнительные материалы.
+          Лента выпусков, разборы произведений и дополнительные факты
         </p>
 
         <div class="hub">
@@ -510,30 +529,31 @@
           </div>
           <div class="hub-actions">
             <a class="btn btn-primary" href="https://vk.com/libtok" target="_blank" rel="noopener noreferrer">Перейти в ВК</a>
+            <a class="btn btn-ghost" href="https://vkvideo.ru/@libtok" target="_blank" rel="noopener noreferrer">VK Видео</a>
           </div>
         </div>
 
         <div class="channels">
-          <a class="channel" href="https://rutube.ru/" target="_blank" rel="noopener noreferrer">
+          <a class="channel" href="https://rutube.ru/u/libtok/" target="_blank" rel="noopener noreferrer">
             <div>
               <div class="channel-name">RUTUBE</div>
-              <p class="channel-desc">Видеовыпуски и подборки сцен в открытом доступе.</p>
+              <p class="channel-desc">Видеовыпуски в открытом доступе</p>
             </div>
             <span class="channel-link">Открыть RUTUBE →</span>
           </a>
 
-          <a class="channel" href="https://dzen.ru/" target="_blank" rel="noopener noreferrer">
+          <a class="channel" href="https://dzen.ru/libtok" target="_blank" rel="noopener noreferrer">
             <div>
               <div class="channel-name">Дзен</div>
-              <p class="channel-desc">Заметки о книгах, контексте эпохи и героях.</p>
+              <p class="channel-desc">Заметки о книгах, контексте эпохи и героях</p>
             </div>
             <span class="channel-link">Открыть Дзен →</span>
           </a>
 
-          <a class="channel" href="https://max.ru/" target="_blank" rel="noopener noreferrer">
+          <a class="channel" href="https://max.ru/channel_libtok" target="_blank" rel="noopener noreferrer">
             <div>
               <div class="channel-name">MAX</div>
-              <p class="channel-desc">Анонсы новых эпизодов и подборок.</p>
+              <p class="channel-desc">Материалы для педагогов и библиотекарей для работы с молодёжью</p>
             </div>
             <span class="channel-link">Открыть MAX →</span>
           </a>
@@ -545,34 +565,34 @@
       <div class="container">
         <h2>Зачем это нужно</h2>
         <p class="lead">
-          Короткий кадр снимает дистанцию между зрителем и текстом, оставляя главный разговор за книгой.
+          Короткий кадр снимает дистанцию между зрителем и текстом, оставляя главный разговор за книгой
         </p>
 
         <div class="grid-2">
           <article class="card">
-            <div class="card-tag">Предчтение</div>
-            <h3>Эмоция до пересказа</h3>
-            <p>Эпизод обрывается на напряжённом моменте, чтобы не подменять чтение готовым выводом.</p>
+            <div class="card-tag">Шаг к книге</div>
+            <h3>Знакомство без пересказа</h3>
+            <p>Ролик представляет героя, эпизод или конфликт, но не раскрывает сюжет целиком. Подробности истории, мотивы поступков и развитие событий можно узнать из полного текста произведения</p>
           </article>
           <article class="card">
-            <div class="card-tag">Память</div>
-            <h3>Связь поколений</h3>
-            <p>Классика звучит как живой разговор о достоинстве, долге и ответственности перед близкими.</p>
+            <div class="card-tag">Связь</div>
+            <h3>Истории, близкие каждому поколению</h3>
+            <p>За событиями и героями произведений видны человеческие чувства, непростые решения и отношения между людьми. Эти темы остаются актуальными независимо от времени, в котором происходит действие</p>
           </article>
           <article class="card">
-            <div class="card-tag">Язык</div>
-            <h3>Культурный код</h3>
-            <p>Внимание к интонации и иронии — возвращает интерес к оригинальному тексту.</p>
+            <div class="card-tag">Понимание</div>
+            <h3>Язык, характеры, детали</h3>
+            <p>Сюжет, характеры героев, авторская интонация и атмосфера переносятся в медиапространство смартфона, а сами классические произведения упакованы в современный цифровой формат</p>
           </article>
           <article class="card">
             <div class="card-tag">Открытость</div>
-            <h3>Просветительский формат</h3>
-            <p>Материалы созданы для свободного знакомства с литературой без платных барьеров.</p>
+            <h3>Литература доступна каждому</h3>
+            <p>Все видеоролики и сопроводительные материалы доступны бесплатно. Их можно использовать для самостоятельного знакомства с литературными произведениями, а также на библиотечных и образовательных мероприятиях</p>
           </article>
         </div>
 
         <p class="note">
-          Проект направлен на сохранение традиционных духовно-нравственных ценностей и не содержит коммерческой, политической или религиозной рекламы.
+          В основе подборки — уважение к отечественной культуре, семейной памяти и нравственному выбору без коммерции и громких лозунгов
         </p>
       </div>
     </section>
@@ -580,9 +600,9 @@
 
   <footer>
     <div class="container footer-row">
-      <div>© LibTok</div>
+      <div>© LibTok, 2026</div>
       <div>
-        <a class="footer-link" href="https://libtok.ru/" target="_blank" rel="noopener noreferrer">АНО «Центр социальных и образовательных инициатив»</a>
+        <a class="footer-link" href="https://soc-edu.ru/" target="_blank" rel="noopener noreferrer">АНО «Центр развития социальных и образовательных инициатив»</a>
       </div>
     </div>
   </footer>
@@ -593,9 +613,9 @@
         id: "mertvye-dushi",
         kicker: "Литературный ремикс",
         authorWork: "Н. В. Гоголь, «Мёртвые души»",
-        accent: "Дорога, расчёт и загадка человека, скупающего чужие судьбы.",
-        value: "Цена поступка, самообман и стремление увидеть суть за внешним блеском.",
-        vkNote: "Разборы произведения и интересные факты о поэме — в сообществе ВК.",
+        accent: "Дорога, расчёт и загадка человека, скупающего чужие судьбы",
+        value: "Цена поступка, самообман и стремление увидеть суть за внешним блеском",
+        vkNote: "Разборы произведения и интересные факты о поэме — в сообществе ВК",
         video: "/videos/chichikov.mp4",
         vkUrl: "https://vk.com/libtok"
       },
@@ -603,19 +623,19 @@
         id: "doktor-zhivago",
         kicker: "Визуальная поэзия",
         authorWork: "Б. Л. Пастернак, «Доктор Живаго»",
-        accent: "Хрупкость личного мира на фоне больших исторических перемен.",
-        value: "Верность себе, память и внутренняя свобода в трудное время.",
-        vkNote: "Разборы романа и интересные факты об эпохе — в сообществе ВК.",
-        video: "/videos/zhivago.mp4",
+        accent: "Хрупкость личного мира на фоне больших исторических перемен",
+        value: "Верность себе, память и внутренняя свобода в трудное время",
+        vkNote: "Разборы романа и интересные факты об эпохе — в сообществе ВК",
+        video: "/videos/givago.mp4",
         vkUrl: "https://vk.com/libtok"
       },
       {
         id: "anna-karenina",
         kicker: "Классика в кадре",
         authorWork: "Л. Н. Толстой, «Анна Каренина»",
-        accent: "Конфликт личного чувства, семейных обязательств и общественных норм.",
-        value: "Личная свобода, ответственность перед близкими и последствия человеческого выбора.",
-        vkNote: "Разборы сцен и интересные факты о романе — в сообществе ВК.",
+        accent: "Конфликт личного чувства, семейных обязательств и общественных норм",
+        value: "Личная свобода, ответственность перед близкими и последствия человеческого выбора",
+        vkNote: "Разборы сцен и интересные факты о романе — в сообществе ВК",
         video: "/videos/karenina.mp4",
         vkUrl: "https://vk.com/libtok"
       },
@@ -623,9 +643,9 @@
         id: "revizor",
         kicker: "Ирония и маски",
         authorWork: "Н. В. Гоголь, «Ревизор»",
-        accent: "Случайное ожидание превращается в зеркало целого города.",
-        value: "Честность перед собой, страх разоблачения и ответственность за слова.",
-        vkNote: "Разборы комедии и интересные факты о постановках — в сообществе ВК.",
+        accent: "Случайное ожидание превращается в зеркало целого города",
+        value: "Честность перед собой, страх разоблачения и ответственность за слова",
+        vkNote: "Разборы комедии и интересные факты о постановках — в сообществе ВК",
         video: "/videos/hlestakov.mp4",
         vkUrl: "https://vk.com/libtok"
       },
@@ -633,29 +653,64 @@
         id: "evgeniy-onegin",
         kicker: "Диалог эпох",
         authorWork: "А. С. Пушкин, «Евгений Онегин»",
-        accent: "Разговор, который не случился вовремя, и запоздалое узнавание.",
-        value: "Достоинство, верность слову и умение принять последствия решений.",
-        vkNote: "Разборы глав и интересные факты о романе в стихах — в сообществе ВК.",
+        accent: "Разговор, который не случился вовремя, и запоздалое узнавание",
+        value: "Достоинство, верность слову и умение принять последствия решений",
+        vkNote: "Разборы глав и интересные факты о романе в стихах — в сообществе ВК",
         video: "/videos/onegin.mp4",
         vkUrl: "https://vk.com/libtok"
       }
     ];
 
     let current = 0;
+    let activeSrc = "";
     const tabsEl = document.getElementById("sceneTabs");
     const videoEl = document.getElementById("sceneVideo");
+    const fallbackEl = document.getElementById("videoFallback");
+    const fallbackTextEl = document.getElementById("fallbackText");
+    const retryVideoBtn = document.getElementById("retryVideoBtn");
     const workEl = document.getElementById("sceneWork");
     const accentEl = document.getElementById("sceneAccent");
     const valueEl = document.getElementById("sceneValue");
     const vkNoteEl = document.getElementById("sceneVkNote");
     const vkLinkEl = document.getElementById("vkSceneLink");
 
+    function hideFallback() {
+      fallbackEl.classList.remove("is-visible");
+    }
+
+    function showFallback(reason) {
+      fallbackTextEl.textContent = reason;
+      fallbackEl.classList.add("is-visible");
+    }
+
     function seekFirstFrame() {
+      hideFallback();
       if (videoEl.readyState >= 1) {
         try { videoEl.currentTime = Math.min(0.1, videoEl.duration || 0.1); } catch (_) {}
       }
     }
+
     videoEl.addEventListener("loadedmetadata", seekFirstFrame);
+    videoEl.addEventListener("playing", hideFallback);
+    videoEl.addEventListener("error", () => {
+      const s = SCENES[current];
+      const currentUrl = videoEl.getAttribute("src") || "";
+      if (currentUrl.split("?")[0] !== activeSrc) return;
+      const code = videoEl.error ? videoEl.error.code : 0;
+      const msg = code === 4
+        ? `Формат ролика «${s.authorWork}» не поддерживается браузером (нужен H.264 / AAC MP4)`
+        : `Не удалось загрузить видео для «${s.authorWork}»`;
+      showFallback(msg);
+    });
+
+    retryVideoBtn.addEventListener("click", () => {
+      const s = SCENES[current];
+      hideFallback();
+      const sep = s.video.includes("?") ? "&" : "?";
+      videoEl.src = `${s.video}${sep}retry=${Date.now()}`;
+      videoEl.load();
+      videoEl.play().catch(() => {});
+    });
 
     function renderTabs() {
       tabsEl.innerHTML = SCENES.map((s, idx) => `
@@ -673,17 +728,25 @@
     function selectScene(index, autoplay = false, syncUrl = false) {
       current = (index + SCENES.length) % SCENES.length;
       const s = SCENES[current];
+      activeSrc = s.video;
 
+      hideFallback();
       workEl.textContent = s.authorWork;
       accentEl.innerHTML = s.accent;
       valueEl.innerHTML = s.value;
       vkNoteEl.innerHTML = s.vkNote;
       vkLinkEl.href = s.vkUrl;
 
+      videoEl.pause();
       videoEl.src = s.video;
       videoEl.load();
+
       if (autoplay) {
-        videoEl.addEventListener("canplay", () => videoEl.play().catch(() => {}), { once: true });
+        const onCanPlay = () => {
+          if (activeSrc !== s.video) return;
+          videoEl.play().catch(() => showFallback("Нажмите воспроизведение или откройте ролик в ВК"));
+        };
+        videoEl.addEventListener("canplay", onCanPlay, { once: true });
       }
 
       tabsEl.querySelectorAll(".tab").forEach((btn, idx) => {
