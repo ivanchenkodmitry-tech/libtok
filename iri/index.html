@@ -1,1275 +1,711 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>LibTok: Оживающая литература — просветительский социальный медиапроект</title>
-  <meta name="description" content="LibTok: Оживающая литература — просветительский социальный медиапроект АНО «Центр социальных и образовательных инициатив». Короткие AI-видео по методике pre-reading об отечественной классике и вечных ценностях.">
-  <link rel="canonical" href="https://libtok.ru/iri/">
-
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0D0D11" />
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="LibTok: Оживающая литература">
-  <meta property="og:url" content="https://libtok.ru/iri/">
-  <meta property="og:title" content="LibTok: Оживающая литература">
-  <meta property="og:description" content="От литературного героя — к вечным ценностям. Короткие AI-видео об отечественной классике по методике pre-reading.">
-  <meta property="og:image" content="https://libtok.ru/og-image.png">
-
+  <title>LibTok — отечественная классика в движении</title>
+  <meta name="description" content="Короткие ролики по мотивам русской классики. Разборы произведений и интересные факты в сообществе ВК." />
+  <link rel="canonical" href="https://libtok.ru/iri/" />
+  <link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-dark: #0D0D11;
       --bg-alt: #16161E;
-
-      --card-on-dark: #15151C;
-      --card-on-alt: #1E1E28;
-      --card-hover: #252531;
-
-      --border-subtle: rgba(255, 255, 255, 0.11);
-      --border-strong: rgba(255, 255, 255, 0.25);
+      --surface-dark: #15151C;
+      --surface-alt: #1C1C25;
       --text-main: #F4F4F6;
       --text-muted: #A2A2B0;
-      --text-dim: #7B7B8B;
-      --accent-white: #FFFFFF;
-
+      --text-dim: #868696;
       --accent-warm: #E5A93C;
-      --accent-warm-soft: rgba(229, 169, 60, 0.12);
-      --accent-warm-border: rgba(229, 169, 60, 0.35);
+      --border-ui: #38384A;
+      --border-focus: #5E5E73;
+      --white: #FFFFFF;
 
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --r-xs: 3px;
+      --r-sm: 10px;
+      --r-md: 12px;
+      --r-lg: 18px;
+      --r-xl: 26px;
+      --r-pill: 999px;
+
+      --max: 1160px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    @font-face {
+      font-family: "Manrope";
+      src: url("/fonts/manrope-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope";
+      src: url("/fonts/manrope-800.woff2") format("woff2");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      background: var(--bg-dark);
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3 {
-      text-wrap: balance;
+    a { color: inherit; text-decoration: none; }
+    video { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-warm);
+      outline-offset: 2px;
     }
 
     .container {
-      width: 100%;
-      max-width: 1160px;
+      width: min(var(--max), calc(100% - 80px));
       margin: 0 auto;
-      padding: 0 24px;
+    }
+    @media (max-width: 767px) {
+      .container { width: calc(100% - 48px); }
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(13, 13, 17, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 20;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border-ui);
     }
-
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+      gap: 24px;
+      min-height: 64px;
     }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.02rem;
-      color: var(--accent-white);
-      text-decoration: none;
-      white-space: nowrap;
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 13.8px;
+      margin-left: -13.8px;
     }
-
+    .brand-link svg {
+      height: 36px;
+      width: 146.71px;
+      display: block;
+    }
     .nav-links {
       display: flex;
-      gap: 18px;
-      list-style: none;
-    }
-
-    .nav-links a {
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text-main); }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-ui);
+    }
+    h1, h2 {
+      margin: 0;
+      font-size: clamp(32px, 3.8vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      font-weight: 800;
+      color: var(--white);
+      text-wrap: balance;
+    }
+    .accent-rule {
+      width: 360px;
+      max-width: 100%;
+      height: 6px;
+      background: var(--accent-warm);
+      margin-top: 18px;
+    }
+    .lead {
+      margin: 16px 0 0;
+      color: var(--text-muted);
+      font-size: 17px;
+      font-weight: 500;
+      max-width: 64ch;
     }
 
-    .nav-links a:hover {
-      color: var(--accent-white);
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      margin-bottom: 28px;
     }
-
-    .mobile-quick-nav {
-      display: none;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-height: 46px;
       padding: 11px 22px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      cursor: pointer;
+      border-radius: var(--r-pill);
+      font-weight: 800;
+      font-size: 14px;
       border: 1px solid transparent;
-      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
     }
-
     .btn-primary {
-      background: var(--accent-white);
+      background: var(--accent-warm);
       color: var(--bg-dark);
     }
-
-    .btn-outline {
-      background: transparent;
+    .btn-ghost {
+      background: var(--surface-dark);
       color: var(--text-main);
-      border-color: var(--border-strong);
+      border-color: var(--border-ui);
     }
 
-    .btn-sm {
-      padding: 8px 18px;
-      font-size: 0.85rem;
-    }
-
-    .band-dark {
-      background-color: var(--bg-dark);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .band-alt {
-      background-color: var(--bg-alt);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .band-dark .card,
-    .band-dark .metric-card,
-    .band-dark .showcase-box,
-    .band-dark .mech-card,
-    .band-dark .value-card,
-    .band-dark .flow-bar,
-    .band-dark .purpose-box,
-    .band-dark .faq-item {
-      background-color: var(--card-on-dark);
-    }
-
-    .band-alt .card,
-    .band-alt .metric-card,
-    .band-alt .showcase-box,
-    .band-alt .mech-card,
-    .band-alt .value-card,
-    .band-alt .flow-bar,
-    .band-alt .purpose-box,
-    .band-alt .faq-item {
-      background-color: var(--card-on-alt);
-    }
-
-    .hero-section {
-      padding: 52px 0 48px;
-    }
-
-    .hero-grid {
+    /* Вкладки */
+    .tabs {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 40px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-ui);
+      background: var(--surface-dark);
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab:hover { border-color: var(--border-focus); }
+    .tab[aria-selected="true"] {
+      background: var(--white);
+      color: #14141A;
+      border-color: var(--white);
+    }
+    .tab-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .tab[aria-selected="true"] .tab-kicker { color: #14141A; }
+    .tab-title {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text-muted);
+    }
+    .tab[aria-selected="true"] .tab-title { color: #4A4A58; }
+
+    /* Сцена: видео слева, описание справа по центру */
+    .stage {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-ui);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 32px;
       align-items: center;
     }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--accent-warm-soft);
-      border: 1px solid var(--accent-warm-border);
-      color: var(--accent-warm);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 3.6vw, 3rem);
-      line-height: 1.12;
-      font-weight: 800;
-      color: var(--accent-white);
-      margin-bottom: 14px;
-    }
-
-    .hero-sub {
-      color: var(--text-muted);
-      font-size: 1.01rem;
-      margin-bottom: 22px;
-      max-width: 640px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-phone-wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    .iphone-mockup {
-      width: 100%;
-      max-width: 248px;
-      border-radius: 34px;
-      padding: 8px;
-      background: linear-gradient(145deg, #2D2D37 0%, #121217 100%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 12px 20px 44px rgba(0, 0, 0, 0.82);
-    }
-
-    .iphone-screen {
-      border-radius: 27px;
-      background: #000000;
-      overflow: hidden;
-    }
-
-    .iphone-video {
-      width: 100%;
+    .video-box {
       aspect-ratio: 9 / 16;
-      position: relative;
-      background: #000000;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-ui);
     }
-
-    .iphone-video video {
+    .video-box video {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      display: block;
-      background: #000000;
+      object-fit: cover;
     }
-
-    .video-play-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(13, 13, 17, 0.24);
-      border: none;
-      cursor: pointer;
-      z-index: 5;
-    }
-
-    .video-play-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .video-play-circle {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--bg-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-    }
-
-    .section-pad {
-      padding: 56px 0;
-      scroll-margin-top: 76px;
-    }
-
-    .purpose-box {
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--accent-warm);
-      border-radius: var(--radius-lg);
-      padding: 24px 28px;
+    .stage-body {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-width: 960px;
-    }
-
-    .purpose-box h2 {
-      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-      font-weight: 800;
-      color: var(--accent-white);
-    }
-
-    .purpose-box p {
-      color: var(--text-muted);
-      font-size: 0.97rem;
-    }
-
-    .purpose-goal {
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .section-head {
-      max-width: 780px;
-      margin-bottom: 28px;
-    }
-
-    .section-num {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-warm);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
-      font-weight: 800;
-      color: var(--accent-white);
-      margin-bottom: 8px;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      justify-content: center;
       gap: 16px;
     }
+    .stage-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .stage-work {
+      margin: 0;
+      font-size: clamp(24px, 2.7vw, 34px);
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--white);
+      text-wrap: balance;
+    }
+    .stage-nav { display: flex; gap: 8px; }
+    .icon-btn {
+      min-width: 42px;
+      min-height: 42px;
+      padding: 8px 13px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-ui);
+      background: var(--surface-alt);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .icon-btn:hover { border-color: var(--accent-warm); color: var(--accent-warm); }
 
+    .info-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-ui);
+      border-radius: var(--r-md);
+      padding: 18px 20px;
+    }
+    .info-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .info-text {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .stage-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .stage-hint { font-size: 14px; color: var(--text-muted); }
+
+    /* Площадки */
+    .hub {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-ui);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hub h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--white);
+      text-wrap: balance;
+    }
+    .hub ul { margin: 0; padding-left: 20px; color: var(--text-muted); }
+    .hub li + li { margin-top: 8px; }
+    .hub-actions { display: flex; justify-content: flex-end; }
+
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .channel {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-ui);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .channel:hover { border-color: var(--border-focus); }
+    .channel-name { font-size: 19px; font-weight: 800; margin: 0 0 6px; color: var(--white); }
+    .channel-desc { margin: 0; color: var(--text-muted); font-size: 15px; }
+    .channel-link { font-size: 14px; font-weight: 800; color: var(--accent-warm); }
+
+    /* Ценности */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
+      margin-top: 24px;
     }
-
     .card {
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 21px 24px;
-    }
-
-    .card-index {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-warm);
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--accent-warm-soft);
-      border: 1px solid var(--accent-warm-border);
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--accent-white);
-      margin-bottom: 7px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .note-strip {
-      margin-top: 16px;
-      padding: 14px 18px;
-      border-left: 3px solid var(--accent-warm);
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      color: var(--text-main);
-      font-size: 0.92rem;
-    }
-
-    .tabs-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .tab-btn {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      padding: 13px 15px;
-      border-radius: var(--radius-md);
-      background: var(--card-on-alt);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--accent-white);
-      color: var(--bg-dark);
-      border-color: var(--accent-white);
-    }
-
-    .tab-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-    }
-
-    .tab-sub {
-      font-size: 0.79rem;
-      color: var(--text-muted);
-    }
-
-    .tab-btn.active .tab-sub {
-      color: #464652;
-    }
-
-    .showcase-box {
-      display: grid;
-      grid-template-columns: 248px 1fr;
-      gap: 28px;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      background: var(--surface-dark);
+      border: 1px solid var(--border-ui);
+      border-radius: var(--r-lg);
       padding: 24px;
-      align-items: start;
     }
-
-    .showcase-player {
-      width: 100%;
-      max-width: 248px;
-      aspect-ratio: 9 / 16;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-      position: relative;
-      background: #000000;
-      justify-self: center;
-    }
-
-    .showcase-player video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      background: #000000;
-    }
-
-    .showcase-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .showcase-genre {
-      font-size: 0.78rem;
+    .card-tag {
+      font-size: 12px;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--accent-warm);
-    }
-
-    .showcase-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--accent-white);
-    }
-
-    .meta-block {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-    }
-
-    .meta-block-label {
-      font-size: 0.75rem;
-      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
-      margin-bottom: 4px;
-    }
-
-    .mechanics-top-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .mechanics-bottom-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .mech-card {
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 19px 22px;
-    }
-
-    .mech-card h3 {
-      font-size: 1.06rem;
-      color: var(--accent-white);
-      margin-bottom: 6px;
-    }
-
-    .mech-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .flow-bar {
-      border: 1px solid var(--accent-warm-border);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      color: var(--accent-white);
-      font-size: 0.93rem;
-      font-weight: 600;
-      text-align: center;
-      line-height: 1.6;
-    }
-
-    .flow-arrow {
       color: var(--accent-warm);
-      padding: 0 6px;
-    }
-
-    .values-top-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .values-bottom-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .value-card {
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-    }
-
-    .value-card h3 {
-      font-size: 1.05rem;
-      color: var(--accent-white);
-      margin-bottom: 6px;
-    }
-
-    .value-card p {
-      color: var(--text-muted);
-      font-size: 0.91rem;
       margin-bottom: 8px;
     }
-
-    .value-example {
-      font-size: 0.84rem;
-      color: var(--accent-warm);
-    }
-
-    .metrics-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-
-    .metric-card {
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-    }
-
-    .metric-value {
-      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
       font-weight: 800;
-      color: var(--accent-warm);
-      margin-bottom: 4px;
+      color: var(--white);
+      text-wrap: balance;
     }
-
-    .metric-desc {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .metrics-note {
-      color: var(--text-dim);
-      font-size: 0.86rem;
-      margin-bottom: 18px;
-    }
-
-    .bullet-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .bullet-list li {
-      position: relative;
-      padding-left: 16px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .bullet-list li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--accent-warm);
-    }
-
-    .media-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .media-citation {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--accent-white);
-      margin-bottom: 8px;
-    }
-
-    .media-link {
-      color: var(--accent-white);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border-bottom: 1px solid var(--border-strong);
-      align-self: flex-start;
-    }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .faq-question {
-      list-style: none;
-      padding: 15px 20px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--accent-white);
-      cursor: pointer;
-    }
-
-    .faq-answer {
-      padding: 12px 20px 18px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
+    .card p { margin: 0; color: var(--text-muted); font-size: 15px; }
+    .note { margin: 20px 0 0; color: var(--text-dim); font-size: 14px; }
 
     footer {
-      background-color: var(--bg-dark);
-      padding: 24px 0;
-      color: var(--text-dim);
-      font-size: 0.86rem;
+      padding: 36px 0 48px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
     }
-
-    .footer-inner {
+    .footer-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 16px;
     }
-
     .footer-link {
       color: var(--text-muted);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border-subtle);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
+    .footer-link:hover { color: var(--text-main); }
 
-    @media (max-width: 960px) {
-      .hero-grid,
-      .grid-3,
-      .grid-2,
-      .tabs-grid,
-      .mechanics-top-grid,
-      .mechanics-bottom-grid,
-      .values-top-grid,
-      .values-bottom-grid,
-      .metrics-bar,
-      .showcase-box {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-      .mobile-quick-nav {
-        display: flex;
-        gap: 12px;
-        padding: 0 24px 10px;
-        overflow-x: auto;
-      }
-      .mobile-quick-nav a {
-        color: var(--text-muted);
-        text-decoration: none;
-        font-size: 0.84rem;
-        white-space: nowrap;
-      }
-      .nav {
-        height: auto;
-        min-height: 60px;
-        padding: 10px 0;
-      }
-      .iphone-mockup {
-        max-width: 240px;
-      }
+    @media (max-width: 1020px) {
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage { grid-template-columns: 1fr; }
+      .video-box { max-width: 340px; }
+    }
+    @media (max-width: 767px) {
+      .tabs, .hub, .channels, .grid-2 { grid-template-columns: 1fr; }
+      .hub-actions { justify-content: flex-start; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-
   <header>
     <div class="container nav">
-      <a href="#top" class="brand">LibTok: Оживающая литература</a>
-      <ul class="nav-links">
-        <li><a href="#about">О проекте</a></li>
-        <li><a href="#formats">Видео</a></li>
-        <li><a href="#how-it-works">Методика</a></li>
-        <li><a href="#values">Ценности</a></li>
-        <li><a href="#media">Публикации</a></li>
-        <li><a href="#results">Результаты</a></li>
-        <li><a href="#faq">Вопросы</a></li>
-      </ul>
-      <a href="#formats" class="btn btn-primary btn-sm">Смотреть</a>
+      <a class="brand-link" href="#top" aria-label="LibTok — на главную">
+        <svg width="203.76" height="50" viewBox="90.72 219.75 685.94 168.32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="lg-dark" cx="585" cy="368" fx="585" fy="368" r="210" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF3BE1"/>
+              <stop offset="24%" stop-color="#E44FF6"/>
+              <stop offset="52%" stop-color="#A278FE"/>
+              <stop offset="78%" stop-color="#759EFE"/>
+              <stop offset="100%" stop-color="#61B3FF"/>
+            </radialGradient>
+          </defs>
+          <path fill="#FFFFFF" d="m316.78,272.25c1.42-1.17,2.11-1.67,2.73-2.26,9.86-9.4,21.79-13.66,35.2-13.44,26.22.43,45.7,12.11,56.81,36.12,11.51,24.89,7.92,61.06-16.58,82.03-13.66,11.69-29.8,14.74-47.27,12.57-11.5-1.43-21.22-6.39-29.49-14.38-.93-.9-1.9-1.76-3.42-3.15v14.87h-27.35v-165h29.37v52.66Zm-1.7,51.76c.5,2.64.81,8,2.57,12.83,5.32,14.58,16.05,22.57,31.58,23.46,14.95.86,26.67-4.88,33.94-18.35,4.3-7.97,5.04-16.64,3.98-25.49-3.47-28.96-31.7-38.39-51.29-29.32-14.33,6.63-19.95,19.09-20.79,36.87Z"/>
+          <path fill="#FFFFFF" d="m90.72,384.67v-164.87h30.48v135.58h73.2v29.29h-103.68Z"/>
+          <path fill="#FFFFFF" d="m254.23,384.67h-29.25v-123.41h29.25v123.41Z"/>
+          <g>
+            <path fill="url(#lg-dark)" d="m769.57,261.65c-7.27,9.95-14.42,19.72-21.56,29.49-6.89,9.44-13.69,18.93-20.69,28.28-1.38,1.84-1.08,2.85.23,4.45,15.41,18.86,30.75,37.79,46.11,56.7.88,1.08,1.71,2.19,3,3.83-1.71.11-2.84.25-3.97.26-10.83,0-21.65.09-32.47-.12-1.55-.03-3.61-1.05-4.52-2.29-12.67-17.12-25.18-34.36-37.74-51.56-.69-.94-1.45-1.82-2.77-3.46-.18,1.91-.35,2.93-.35,3.96-.01,16.51-.08,33.02.08,49.53.03,3.23-.99,4.09-4.09,3.99-7.21-.23-14.43-.23-21.65-.08-2.79.06-3.47-.93-3.46-3.58.1-33.57.11-67.14.1-100.71,0-18.92-.04-37.84-.19-56.75-.02-2.85.54-4.03,3.75-3.94,8.29.25,16.6.08,25.47.08v98.46c.33.1.65.19.98.29,3.17-4.63,6.37-9.25,9.52-13.9,9.3-13.75,18.55-27.53,27.93-41.22.68-.99,2.2-1.95,3.34-1.97,10.49-.18,20.99-.15,31.49-.17.39,0,.79.22,1.46.42Z"/>
+            <path fill="url(#lg-dark)" d="m581.54,387.56c-36.63-.39-65.99-28.6-65.59-64.78.41-37.17,29.92-64.28,66.47-64.26,36.4.03,64.88,29.15,64.61,65.56-.26,35.19-29.7,63.73-65.48,63.48Zm0.4,-27.77c20.36,0,36.87,-16.51,36.87,-36.87c0,-20.36,-16.51,-36.87,-36.87,-36.87c-20.36,0,-36.87,16.51,-36.87,36.87c0,20.36,16.51,36.87,36.87,36.87Z"/>
+            <path fill="url(#lg-dark)" d="m409.58,248.99v-29.08h123.59c0,9.13,0,18.06,0,27,0,2.48-1.85,2-3.28,2-13.23.04-26.46.17-39.69-.04-3.44-.05-4.15,1.04-4.14,4.26.1,41.99.06,83.97.06,125.96,0,1.72,0,3.44,0,5.21-1.03.15-1.66.32-2.3.32-8.09,0-16.18-.08-24.27.01-2.69.03-3.51-.92-3.5-3.63.1-21.43.05-42.86.04-64.29,0-21.43-.07-42.86.03-64.29.01-2.78-.86-3.52-3.54-3.49-13.01.12-26.02.05-39.03.05h-3.96Z"/>
+            <path fill="url(#lg-dark)" d="m253.99,219.75c0,8.98.04,17.58-.08,26.17,0,.58-1.19,1.64-1.83,1.65-8.82.11-17.65.07-26.79.07-.09-1.29-.22-2.34-.22-3.38-.02-7.32.01-14.63-.05-21.95-.01-1.7.33-2.61,2.32-2.59,8.73.08,17.46.03,26.65.03Z"/>
+          </g>
+          <path fill="#FFFFFF" d="m607.28,322.34c-13.24,8.58-26.09,16.91-39.39,25.53v-48.81c13.18,7.79,26.07,15.4,39.39,23.27Z"/>
+        </svg>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#stage">Видео</a>
+        <a href="#platforms">Площадки</a>
+        <a href="#values">Ценности</a>
+      </nav>
     </div>
-    <nav class="mobile-quick-nav" aria-label="Быстрая навигация">
-      <a href="#purpose">Цель</a>
-      <a href="#formats">Видео</a>
-      <a href="#values">Ценности</a>
-      <a href="#faq">FAQ</a>
-    </nav>
   </header>
 
   <main id="top">
-    <!-- 1. Первый экран -->
-    <section class="band-dark hero-section">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Просветительский социальный медиапроект</span>
-          <h1>От литературного героя — к вечным ценностям</h1>
-          <p class="hero-sub">
-            LibTok знакомит молодёжь с отечественной литературой через короткие AI‑видео, помогая увидеть актуальность классических произведений, заинтересоваться судьбами героев и обратиться к литературным первоисточникам.
-          </p>
+    <section id="stage">
+      <div class="container">
+        <h1>Отечественная классика в движении</h1>
+        <div class="accent-rule" aria-hidden="true"></div>
+        <p class="lead">
+          Короткие ролики, в центре которых образ героя, конфликт и нравственный выбор. Повод остановиться и открыть книгу.
+        </p>
 
-          <div class="hero-cta">
-            <a href="#purpose" class="btn btn-primary">Цель кампании</a>
-            <a href="#formats" class="btn btn-outline">Смотреть видео</a>
-          </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://vk.com/libtok" target="_blank" rel="noopener noreferrer">Смотреть ролики и разборы в ВК</a>
+          <a class="btn btn-ghost" href="#platforms">Все площадки</a>
         </div>
 
-        <div class="hero-phone-wrap">
-          <div class="iphone-mockup">
-            <div class="iphone-screen">
-              <div class="iphone-video">
-                <video
-                  id="hero-teaser-video"
-                  src="/videos/chichikov.mp4"
-                  controls
-                  playsinline
-                  preload="metadata"
-                  title="LibTok: Оживающая литература — тизер проекта">
-                </video>
-                <button
-                  type="button"
-                  id="hero-play-btn"
-                  class="video-play-overlay"
-                  aria-label="Смотреть Мертвые души"
-                  onclick="playVideo(heroVideo, heroPlayBtn)">
-                  <span class="video-play-circle">▶</span>
-                </button>
+        <div class="tabs" role="tablist" aria-label="Выбор произведения" id="sceneTabs"></div>
+
+        <div class="stage">
+          <div class="video-box">
+            <video id="sceneVideo" controls playsinline preload="auto"></video>
+          </div>
+
+          <div class="stage-body">
+            <div class="stage-top">
+              <div>
+                <h2 class="stage-work" id="sceneWork"></h2>
+              </div>
+              <div class="stage-nav">
+                <button class="icon-btn" type="button" id="prevBtn" aria-label="Предыдущий ролик">←</button>
+                <button class="icon-btn" type="button" id="nextBtn" aria-label="Следующий ролик">→</button>
               </div>
             </div>
+
+            <div class="info-panel">
+              <div class="info-label">Герой или смысловой акцент</div>
+              <p class="info-text" id="sceneAccent"></p>
+            </div>
+
+            <div class="info-panel">
+              <div class="info-label">Нравственная проблема / ценностный аспект</div>
+              <p class="info-text" id="sceneValue"></p>
+            </div>
+
+            <div class="stage-foot">
+              <span class="stage-hint" id="sceneVkNote"></span>
+              <a class="btn btn-primary" id="vkSceneLink" href="https://vk.com/libtok" target="_blank" rel="noopener noreferrer">Открыть в ВК →</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Смысловой блок о цели кампании -->
-    <section id="purpose" class="band-alt section-pad">
+    <section id="platforms">
       <div class="container">
-        <div class="purpose-box">
-          <span class="section-num">Цель кампании</span>
-          <h2>Для чего мы придумали этот проект?</h2>
-          <p>
-            Отечественная литература — часть культурного наследия и живой памяти страны, пространство разговора о человеческом достоинстве, ответственности, любви к Родине, семье и нравственном выборе. Но для нового поколения классические произведения не всегда становятся естественной частью повседневной культурной жизни.
-          </p>
-          <p>
-            LibTok обращается к молодёжи на понятном ей языке коротких видео. Знакомые эмоции, неожиданные образы и ситуации из литературных произведений помогают увидеть в классике не далёкое прошлое, а истории, вопросы и переживания, близкие современному человеку.
-          </p>
-          <p class="purpose-goal">
-            Главная цель социальной рекламы — привлечь внимание молодёжи к отечественной литературе, пробудить интерес к её героям и смыслам и мотивировать к самостоятельному чтению литературных произведений.
-          </p>
-        </div>
-      </div>
-    </section>
+        <h2>Площадки проекта</h2>
+        <p class="lead">
+          Лента выпусков, разборы произведений и дополнительные материалы.
+        </p>
 
-    <!-- 2. Описание проекта -->
-    <section id="about" class="band-dark section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">О проекте</span>
-          <h2>Три опоры проекта LibTok</h2>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <span class="card-index">01</span>
-            <h3>Современный формат</h3>
-            <p>Короткие вертикальные AI‑видео, использующие выразительные визуальные образы литературных героев и жизненных ситуаций.</p>
+        <div class="hub">
+          <div>
+            <h3>Сообщество ВКонтакте</h3>
+            <ul>
+              <li>Короткие ролики и тематические подборки</li>
+              <li>Разборы произведений, мотивов и судеб героев</li>
+              <li>Дополнительные факты и ориентиры для чтения</li>
+            </ul>
           </div>
-          <div class="card">
-            <span class="card-index">02</span>
-            <h3>Образовательная механика</h3>
-            <p>Привлечение внимания к произведению через эмоциональный отклик, узнавание, интригу и интерес к дальнейшему знакомству с текстом.</p>
-          </div>
-          <div class="card">
-            <span class="card-index">03</span>
-            <h3>Социальная миссия</h3>
-            <p>Приобщение молодёжи к отечественному литературному наследию, бережное отношение к культурной памяти и осмысление традиционных духовно‑нравственных ценностей через литературу.</p>
+          <div class="hub-actions">
+            <a class="btn btn-primary" href="https://vk.com/libtok" target="_blank" rel="noopener noreferrer">Перейти в ВК</a>
           </div>
         </div>
 
-        <div class="note-strip">
-          Короткие видео не пересказывают произведения и не заменяют чтение — они создают мотивацию открыть книгу и обратиться к первоисточнику.
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Видео -->
-    <section id="formats" class="band-alt section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">Видео</span>
-          <h2>Отечественная классика в движении</h2>
-          <p>Примеры коротких роликов, в центре которых — образ героя, конфликт и нравственный выбор.</p>
-        </div>
-
-        <div class="tabs-grid" role="tablist" aria-label="Примеры видео по отечественной классике">
-          <button class="tab-btn active" role="tab" id="tab-0" aria-controls="showcase-panel" aria-selected="true" onclick="selectFormat(0, this)">
-            <span class="tab-title">Классика в кадре</span>
-            <span class="tab-sub">Л. Н. Толстой, «Анна Каренина»</span>
-          </button>
-          <button class="tab-btn" role="tab" id="tab-1" aria-controls="showcase-panel" aria-selected="false" onclick="selectFormat(1, this)">
-            <span class="tab-title">Визуальная поэзия</span>
-            <span class="tab-sub">Б. Л. Пастернак, «Зимняя ночь»</span>
-          </button>
-          <button class="tab-btn" role="tab" id="tab-2" aria-controls="showcase-panel" aria-selected="false" onclick="selectFormat(2, this)">
-            <span class="tab-title">Литературный ремикс</span>
-            <span class="tab-sub">Н. В. Гоголь, «Ревизор»</span>
-          </button>
-          <button class="tab-btn" role="tab" id="tab-3" aria-controls="showcase-panel" aria-selected="false" onclick="selectFormat(3, this)">
-            <span class="tab-title">Диалог эпох</span>
-            <span class="tab-sub">А. С. Пушкин, «Евгений Онегин»</span>
-          </button>
-        </div>
-
-        <div class="showcase-box" id="showcase-panel" role="tabpanel" aria-labelledby="tab-0">
-          <div class="showcase-player">
-            <video
-              id="showcase-video"
-              src="/videos/karenina.mp4"
-              controls
-              playsinline
-              preload="metadata"
-              title="LibTok: Оживающая литература — Л. Н. Толстой, «Анна Каренина»">
-            </video>
-            <button
-              type="button"
-              id="showcase-play-btn"
-              class="video-play-overlay"
-              aria-label="Запустить пример видео"
-              onclick="playVideo(showcaseVideo, showcasePlayBtn)">
-              <span class="video-play-circle">▶</span>
-            </button>
-          </div>
-
-          <div class="showcase-meta">
+        <div class="channels">
+          <a class="channel" href="https://rutube.ru/" target="_blank" rel="noopener noreferrer">
             <div>
-              <div class="showcase-genre" id="sc-genre">Классика в кадре</div>
-              <h3 class="showcase-title" id="sc-title">Л. Н. Толстой, «Анна Каренина»</h3>
+              <div class="channel-name">RUTUBE</div>
+              <p class="channel-desc">Видеовыпуски и подборки сцен в открытом доступе.</p>
             </div>
+            <span class="channel-link">Открыть RUTUBE →</span>
+          </a>
 
-            <div class="meta-block">
-              <div class="meta-block-label">Герой или смысловой акцент</div>
-              <p id="sc-focus">Конфликт личного чувства, семейных обязательств и общественных норм.</p>
-            </div>
-
-            <div class="meta-block">
-              <div class="meta-block-label">Нравственная проблема / ценностный аспект</div>
-              <p id="sc-value">Личная свобода, ответственность перед близкими и последствия человеческого выбора.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Методика pre-reading -->
-    <section id="how-it-works" class="band-dark section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">Методика pre‑reading</span>
-          <h2>От ролика к тексту: механики предчтения</h2>
-          <p>В центре работы с произведением — не только сюжет и визуальные образы, но и поступки героев, нравственные дилеммы, человеческие переживания и ценностные вопросы. Методика не навязывает единственную трактовку.</p>
-        </div>
-
-        <div class="mechanics-top-grid">
-          <div class="mech-card">
-            <span class="card-index">Разрушение стереотипа</span>
-            <h3>«А он совсем не такой!»</h3>
-            <p>Живой визуальный образ снижает барьер обращения к классике как к «сухому параграфу» учебника.</p>
-          </div>
-          <div class="mech-card">
-            <span class="card-index">Эффект сближения</span>
-            <h3>«Оказывается, это про нас»</h3>
-            <p>Знакомые чувства и конфликты обнаруживаются в произведениях прошлых эпох и становятся понятны современному читателю.</p>
-          </div>
-        </div>
-
-        <div class="mechanics-bottom-grid">
-          <div class="mech-card">
-            <span class="card-index">Визуальная загадка</span>
-            <h3>«Угадай героя по детали»</h3>
-            <p>Зритель считывает эпоху, предмет или интонацию персонажа до появления титров — включается эффект узнавания.</p>
-          </div>
-          <div class="mech-card">
-            <span class="card-index">Культурный код</span>
-            <h3>«Продолжи цитату»</h3>
-            <p>Знакомая фраза помещается в новый визуальный контекст, побуждая вспомнить первоисточник.</p>
-          </div>
-          <div class="mech-card">
-            <span class="card-index">Прерванная кульминация</span>
-            <h3>«Что было дальше?»</h3>
-            <p>Сцена обрывается на пике нравственного выбора героя, оставляя мотив открыть полный текст книги.</p>
-          </div>
-        </div>
-
-        <div class="flow-bar">
-          Короткое видео <span class="flow-arrow">→</span> эмоциональный отклик <span class="flow-arrow">→</span> интерес к герою и его выбору <span class="flow-arrow">→</span> обращение к литературному произведению <span class="flow-arrow">→</span> осмысление его содержания и ценностей
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Литература как пространство традиционных ценностей -->
-    <section id="values" class="band-alt section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">Смысловое ядро</span>
-          <h2>Литература как пространство традиционных ценностей</h2>
-          <p>Отечественная классика помогает осмысливать историю, культурную идентичность и нравственные основания общественной жизни без готовых лозунгов.</p>
-        </div>
-
-        <div class="values-top-grid">
-          <div class="value-card">
-            <span class="card-index">01</span>
-            <h3>Историческая память и преемственность поколений</h3>
-            <p>Связь личной судьбы человека с историей страны и опытом предков.</p>
-            <div class="value-example">Пример: Л. Н. Толстой, «Война и мир»</div>
-          </div>
-          <div class="value-card">
-            <span class="card-index">02</span>
-            <h3>Любовь к Родине и ответственность за её судьбу</h3>
-            <p>Осмысление верности стране и личной ответственности в переломные моменты.</p>
-            <div class="value-example">Пример: М. Ю. Лермонтов, «Бородино»</div>
-          </div>
-          <div class="value-card">
-            <span class="card-index">03</span>
-            <h3>Семья, верность и взаимопомощь</h3>
-            <p>Любовь к близким, верность, утрата и обретение родного человека, готовность принять ответственность за другого.</p>
-            <div class="value-example">Пример: М. А. Шолохов, «Судьба человека»</div>
-          </div>
-        </div>
-
-        <div class="values-bottom-grid">
-          <div class="value-card">
-            <span class="card-index">04</span>
-            <h3>Честь, достоинство и нравственный выбор</h3>
-            <p>Поступки героев в ситуациях, где приходится выбирать между выгодой и совестью.</p>
-            <div class="value-example">Пример: А. С. Пушкин, «Капитанская дочка»</div>
-          </div>
-          <div class="value-card">
-            <span class="card-index">05</span>
-            <h3>Милосердие, сострадание и человечность</h3>
-            <p>Способность увидеть в другом человеке личность и проявить сочувствие.</p>
-            <div class="value-example">Пример: Ф. М. Достоевский, «Преступление и наказание»</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Публикации -->
-    <section id="media" class="band-dark section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">Публикации</span>
-          <h2>Экспертная проработка методики</h2>
-          <p>Профессиональные и научно‑практические издания о применении цифровых форматов и <em>pre‑reading</em> для знакомства с литературой.</p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card media-card">
+          <a class="channel" href="https://dzen.ru/" target="_blank" rel="noopener noreferrer">
             <div>
-              <span class="card-index">Современная библиотека</span>
-              <div class="media-citation">LibTok: в поиске новых форм книжной коммуникации</div>
-              <p>Статья о методике <em>pre‑reading</em> и библиотечных практиках вовлечения молодёжи в чтение.</p>
+              <div class="channel-name">Дзен</div>
+              <p class="channel-desc">Заметки о книгах, контексте эпохи и героях.</p>
             </div>
-            <a href="https://modern-lib.ru/assets/upload/journals/2026-2/Ivanchenko.pdf" target="_blank" rel="noopener" class="media-link">Открыть PDF статьи ↗</a>
-          </article>
+            <span class="channel-link">Открыть Дзен →</span>
+          </a>
 
-          <article class="card media-card">
+          <a class="channel" href="https://max.ru/" target="_blank" rel="noopener noreferrer">
             <div>
-              <span class="card-index">Университетская книга</span>
-              <div class="media-citation">Проект LibTok: короткие ИИ‑видео для продвижения литературы</div>
-              <p>Материал о применении генеративных технологий для популяризации культурного наследия.</p>
+              <div class="channel-name">MAX</div>
+              <p class="channel-desc">Анонсы новых эпизодов и подборок.</p>
             </div>
-            <a href="https://www.unkniga.ru/kultura/proekt-libtok-korotkie-ii-video-dlia-prodvizheniia-literatury.html" target="_blank" rel="noopener" class="media-link">Читать материал ↗</a>
-          </article>
-
-          <article class="card media-card">
-            <div>
-              <span class="card-index">МИК</span>
-              <div class="media-citation">От скроллинга к чтению: видеоролики как средство реализации pre‑reading</div>
-              <p>Публикация о медиаобразовательном потенциале коротких вертикальных форматов.</p>
-            </div>
-            <a href="https://mic.org.ru/vyp/39-3/39-3-ivanchenko.pdf" target="_blank" rel="noopener" class="media-link">Открыть PDF статьи ↗</a>
-          </article>
+            <span class="channel-link">Открыть MAX →</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 7. Результаты проекта -->
-    <section id="results" class="band-alt section-pad">
+    <section id="values">
       <div class="container">
-        <div class="section-head">
-          <span class="section-num">Результаты</span>
-          <h2>Достигнутые показатели и ожидаемый эффект</h2>
-        </div>
-
-        <div class="metrics-bar">
-          <div class="metric-card">
-            <div class="metric-value">70+</div>
-            <div class="metric-desc">выпущенных видеороликов</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">150 000+</div>
-            <div class="metric-desc">органических просмотров</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">50 000+</div>
-            <div class="metric-desc">уникальных зрителей</div>
-          </div>
-        </div>
-        <p class="metrics-note">
-          Показатели просмотров и уникальных зрителей рассчитаны по данным аналитики площадок за период реализации проекта.
+        <h2>Зачем это нужно</h2>
+        <p class="lead">
+          Короткий кадр снимает дистанцию между зрителем и текстом, оставляя главный разговор за книгой.
         </p>
 
         <div class="grid-2">
-          <div class="card">
-            <h3>Что уже достигнуто</h3>
-            <ul class="bullet-list">
-              <li>налажено производство коротких видеоматериалов по произведениям классики;</li>
-              <li>контент распространяется на открытых цифровых площадках;</li>
-              <li>сформирована аудитория пользователей, знакомящихся с литературным контентом проекта на открытых цифровых площадках.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Какой социальный результат предполагается</h3>
-            <ul class="bullet-list">
-              <li>повышение интереса молодёжи к отечественной литературе;</li>
-              <li>расширение знакомства с классическими произведениями и их героями;</li>
-              <li>привлечение внимания к традиционным духовно‑нравственным ценностям;</li>
-              <li>формирование мотивации к самостоятельному чтению первоисточников.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. FAQ -->
-    <section id="faq" class="band-dark section-pad">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">Вопросы</span>
-          <h2>Частые вопросы</h2>
+          <article class="card">
+            <div class="card-tag">Предчтение</div>
+            <h3>Эмоция до пересказа</h3>
+            <p>Эпизод обрывается на напряжённом моменте, чтобы не подменять чтение готовым выводом.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">Память</div>
+            <h3>Связь поколений</h3>
+            <p>Классика звучит как живой разговор о достоинстве, долге и ответственности перед близкими.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">Язык</div>
+            <h3>Культурный код</h3>
+            <p>Внимание к интонации и иронии — возвращает интерес к оригинальному тексту.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">Открытость</div>
+            <h3>Просветительский формат</h3>
+            <p>Материалы созданы для свободного знакомства с литературой без платных барьеров.</p>
+          </article>
         </div>
 
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary class="faq-question">Для чего проект?</summary>
-            <div class="faq-answer">Чтобы сократить дистанцию между молодёжью и отечественной классикой: короткие ролики по методике <em>pre‑reading</em> задают смысловой импульс и дают повод заглянуть в первоисточник.</div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">Для кого проект?</summary>
-            <div class="faq-answer">Основная аудитория — подростки и молодёжь; дополнительная — преподаватели, родители и работники учреждений культуры, которые могут использовать материалы проекта для знакомства молодых людей с отечественной литературой.</div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">Что мы ожидаем от размещения?</summary>
-            <div class="faq-answer">Мы ожидаем расширения охвата по стране, роста внимания к отечественным произведениям и появления мотивации к самостоятельному чтению — без претензии на гарантированное изменение читательских привычек каждого зрителя.</div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">Заменяет ли видео чтение книги?</summary>
-            <div class="faq-answer">Нет. Ролик — это только входная точка по методике <em>pre‑reading</em>: он вызывает интерес к герою или конфликту и оставляет пространство для самостоятельного чтения.</div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">Как обеспечивается соответствие видеоматериалов литературному первоисточнику?</summary>
-            <div class="faq-answer">Содержание роликов разрабатывается на основе литературного первоисточника. Генеративные инструменты используются для создания визуальных образов и сцен, а не для замены или пересказа литературного текста.</div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">Как проект работает с нравственным и ценностным содержанием произведений?</summary>
-            <div class="faq-answer">Через ситуации выбора, поступки и переживания героев — без упрощённых оценок и навязывания единственной трактовки.</div>
-          </details>
-        </div>
+        <p class="note">
+          Проект направлен на сохранение традиционных духовно-нравственных ценностей и не содержит коммерческой, политической или религиозной рекламы.
+        </p>
       </div>
     </section>
   </main>
 
-  <!-- 9. Подвал -->
   <footer>
-    <div class="container footer-inner">
-      <div>LibTok: Оживающая литература — просветительский социальный медиапроект, 2026</div>
-      <div><a href="https://www.soc-edu.ru/" target="_blank" rel="noopener" class="footer-link">АНО «Центр социальных и образовательных инициатив»</a></div>
+    <div class="container footer-row">
+      <div>© LibTok</div>
+      <div>
+        <a class="footer-link" href="https://libtok.ru/" target="_blank" rel="noopener noreferrer">АНО «Центр социальных и образовательных инициатив»</a>
+      </div>
     </div>
   </footer>
 
   <script>
-    const formatsData = [
+    const SCENES = [
       {
-        genre: "Классика в\u00A0кадре",
-        title: "Л.\u00A0Н.\u00A0Толстой, «Анна Каренина»",
-        videoSrc: "/videos/karenina.mp4",
-        focus: "Конфликт личного чувства, семейных обязательств и\u00A0общественных норм.",
-        value: "Личная свобода, ответственность перед близкими и\u00A0последствия человеческого выбора."
+        id: "mertvye-dushi",
+        kicker: "Литературный ремикс",
+        authorWork: "Н. В. Гоголь, «Мёртвые души»",
+        accent: "Дорога, расчёт и загадка человека, скупающего чужие судьбы.",
+        value: "Цена поступка, самообман и стремление увидеть суть за внешним блеском.",
+        vkNote: "Разборы произведения и интересные факты о поэме — в сообществе ВК.",
+        video: "/videos/chichikov.mp4",
+        vkUrl: "https://vk.com/libtok"
       },
       {
-        genre: "Визуальная поэзия",
-        title: "Б.\u00A0Л.\u00A0Пастернак, «Зимняя ночь»",
-        videoSrc: "/videos/givago.mp4",
-        focus: "Образ зимнего окна и\u00A0свечи как символ ожидания и\u00A0тепла среди тревог.",
-        value: "Надежда, верность чувствам и\u00A0внутренняя опора в\u00A0трудную минуту."
+        id: "doktor-zhivago",
+        kicker: "Визуальная поэзия",
+        authorWork: "Б. Л. Пастернак, «Доктор Живаго»",
+        accent: "Хрупкость личного мира на фоне больших исторических перемен.",
+        value: "Верность себе, память и внутренняя свобода в трудное время.",
+        vkNote: "Разборы романа и интересные факты об эпохе — в сообществе ВК.",
+        video: "/videos/zhivago.mp4",
+        vkUrl: "https://vk.com/libtok"
       },
       {
-        genre: "Литературный ремикс",
-        title: "Н.\u00A0В.\u00A0Гоголь, «Ревизор»",
-        videoSrc: "/videos/hlestakov.mp4",
-        focus: "Эпизод знакомства с\u00A0Хлестаковым и\u00A0интонацией гоголевской комедии.",
-        value: "Самообман, лицемерие и\u00A0значение честности перед самим собой."
+        id: "anna-karenina",
+        kicker: "Классика в кадре",
+        authorWork: "Л. Н. Толстой, «Анна Каренина»",
+        accent: "Конфликт личного чувства, семейных обязательств и общественных норм.",
+        value: "Личная свобода, ответственность перед близкими и последствия человеческого выбора.",
+        vkNote: "Разборы сцен и интересные факты о романе — в сообществе ВК.",
+        video: "/videos/karenina.mp4",
+        vkUrl: "https://vk.com/libtok"
       },
       {
-        genre: "Диалог эпох",
-        title: "А.\u00A0С.\u00A0Пушкин, «Евгений Онегин»",
-        videoSrc: "/videos/onegin.mp4",
-        focus: "Сопоставление повседневных привычек героя и\u00A0реалий современной эпохи.",
-        value: "Ответственность за\u00A0собственный выбор, поиск смысла и\u00A0отношение к\u00A0другому человеку."
+        id: "revizor",
+        kicker: "Ирония и маски",
+        authorWork: "Н. В. Гоголь, «Ревизор»",
+        accent: "Случайное ожидание превращается в зеркало целого города.",
+        value: "Честность перед собой, страх разоблачения и ответственность за слова.",
+        vkNote: "Разборы комедии и интересные факты о постановках — в сообществе ВК.",
+        video: "/videos/hlestakov.mp4",
+        vkUrl: "https://vk.com/libtok"
+      },
+      {
+        id: "evgeniy-onegin",
+        kicker: "Диалог эпох",
+        authorWork: "А. С. Пушкин, «Евгений Онегин»",
+        accent: "Разговор, который не случился вовремя, и запоздалое узнавание.",
+        value: "Достоинство, верность слову и умение принять последствия решений.",
+        vkNote: "Разборы глав и интересные факты о романе в стихах — в сообществе ВК.",
+        video: "/videos/onegin.mp4",
+        vkUrl: "https://vk.com/libtok"
       }
     ];
 
-    const heroVideo = document.getElementById("hero-teaser-video");
-    const heroPlayBtn = document.getElementById("hero-play-btn");
-    const showcaseVideo = document.getElementById("showcase-video");
-    const showcasePlayBtn = document.getElementById("showcase-play-btn");
-    const showcasePanel = document.getElementById("showcase-panel");
-    const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+    let current = 0;
+    const tabsEl = document.getElementById("sceneTabs");
+    const videoEl = document.getElementById("sceneVideo");
+    const workEl = document.getElementById("sceneWork");
+    const accentEl = document.getElementById("sceneAccent");
+    const valueEl = document.getElementById("sceneValue");
+    const vkNoteEl = document.getElementById("sceneVkNote");
+    const vkLinkEl = document.getElementById("vkSceneLink");
 
-    function playVideo(videoEl, btnEl) {
-      if (!videoEl) return;
-      if (videoEl === heroVideo && showcaseVideo && !showcaseVideo.paused) showcaseVideo.pause();
-      if (videoEl === showcaseVideo && heroVideo && !heroVideo.paused) heroVideo.pause();
-      if (btnEl) btnEl.classList.add("hidden");
-      videoEl.play().catch(() => {});
+    function seekFirstFrame() {
+      if (videoEl.readyState >= 1) {
+        try { videoEl.currentTime = Math.min(0.1, videoEl.duration || 0.1); } catch (_) {}
+      }
+    }
+    videoEl.addEventListener("loadedmetadata", seekFirstFrame);
+
+    function renderTabs() {
+      tabsEl.innerHTML = SCENES.map((s, idx) => `
+        <button class="tab" type="button" role="tab" aria-selected="${idx === current}" data-idx="${idx}">
+          <div class="tab-kicker">${s.kicker}</div>
+          <div class="tab-title">${s.authorWork}</div>
+        </button>
+      `).join("");
+
+      tabsEl.querySelectorAll(".tab").forEach((btn) => {
+        btn.addEventListener("click", () => selectScene(Number(btn.dataset.idx), true, true));
+      });
     }
 
-    [
-      [heroVideo, heroPlayBtn],
-      [showcaseVideo, showcasePlayBtn]
-    ].forEach(([vid, btn]) => {
-      if (!vid) return;
-      vid.addEventListener("play", () => btn && btn.classList.add("hidden"));
-      vid.addEventListener("pause", () => {
-        if (vid.currentTime === 0 || vid.ended) btn && btn.classList.remove("hidden");
-      });
-    });
+    function selectScene(index, autoplay = false, syncUrl = false) {
+      current = (index + SCENES.length) % SCENES.length;
+      const s = SCENES[current];
 
-    function selectFormat(index, btn) {
-      const item = formatsData[index];
-      document.getElementById("sc-genre").textContent = item.genre;
-      document.getElementById("sc-title").textContent = item.title;
-      document.getElementById("sc-focus").textContent = item.focus;
-      document.getElementById("sc-value").textContent = item.value;
+      workEl.textContent = s.authorWork;
+      accentEl.innerHTML = s.accent;
+      valueEl.innerHTML = s.value;
+      vkNoteEl.innerHTML = s.vkNote;
+      vkLinkEl.href = s.vkUrl;
 
-      if (showcasePanel && btn && btn.id) {
-        showcasePanel.setAttribute("aria-labelledby", btn.id);
+      videoEl.src = s.video;
+      videoEl.load();
+      if (autoplay) {
+        videoEl.addEventListener("canplay", () => videoEl.play().catch(() => {}), { once: true });
       }
 
-      if (showcaseVideo) {
-        showcaseVideo.pause();
-        showcaseVideo.src = item.videoSrc;
-        showcaseVideo.title = "LibTok: Оживающая литература — " + item.title;
-        showcaseVideo.load();
-      }
-      if (showcasePlayBtn) showcasePlayBtn.classList.remove("hidden");
-
-      tabButtons.forEach(tab => {
-        tab.classList.remove("active");
-        tab.setAttribute("aria-selected", "false");
+      tabsEl.querySelectorAll(".tab").forEach((btn, idx) => {
+        btn.setAttribute("aria-selected", String(idx === current));
       });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
+
+      if (syncUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("scene", s.id);
+        history.replaceState(null, "", `${url.pathname}${url.search}#stage`);
+      }
     }
 
-    tabButtons.forEach((btn, idx) => {
-      btn.addEventListener("keydown", (e) => {
-        let nextIdx = null;
-        if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
-        if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
-        if (nextIdx !== null) {
-          e.preventDefault();
-          tabButtons[nextIdx].focus();
-          selectFormat(nextIdx, tabButtons[nextIdx]);
-        }
-      });
-    });
+    document.getElementById("prevBtn").addEventListener("click", () => selectScene(current - 1, true, true));
+    document.getElementById("nextBtn").addEventListener("click", () => selectScene(current + 1, true, true));
+
+    const paramId = new URLSearchParams(window.location.search).get("scene");
+    const foundIdx = SCENES.findIndex((s) => s.id === paramId);
+    current = foundIdx >= 0 ? foundIdx : 0;
+
+    renderTabs();
+    selectScene(current, false, false);
   </script>
 </body>
 </html>
