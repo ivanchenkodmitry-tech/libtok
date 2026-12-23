@@ -7,28 +7,28 @@
   <title>LibTok AR — Чичиков</title>
   <style>
     :root { color-scheme: dark; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; min-height: 100svh; background: #101014; color: #f5f3ee; }
     .shell { width: min(100%, 560px); min-height: 100svh; margin: auto; display: flex; flex-direction: column; padding: max(22px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); }
     header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; }
     .brand { font-weight:800; letter-spacing:.04em; font-size:22px; }
     .tag { color:#b9b6ad; font-size:12px; border:1px solid #393840; border-radius:99px; padding:6px 10px; }
-    main { flex:1; display:flex; flex-direction:column; justify-content:center; gap:18px; }
+    main { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; }
     h1 { font-size:clamp(28px, 7vw, 38px); line-height:1.08; margin:0; letter-spacing:-.03em; }
     p { color:#bdbbc2; line-height:1.5; margin:0; }
     .visual { border:1px solid #34323a; border-radius:22px; overflow:hidden; background:#1b1a21; }
-    .visual img { display:block; width:100%; max-height:44svh; object-fit:contain; }
-    .hint { padding:13px 15px; color:#c8c5cc; font-size:13px; }
-    button { border:0; border-radius:14px; padding:16px 18px; width:100%; background:#e5a93c; color:#17130c; font-weight:750; font-size:16px; cursor:pointer; }
-    button.secondary { background:#302e36; color:#f5f3ee; }
-    button:disabled { opacity:.55; }
+    .visual img { display:block; width:100%; max-height:42svh; object-fit:contain; }
+    .hint { padding:12px 15px; color:#c8c5cc; font-size:13px; }
+    button, a.fallback { display:block; text-align:center; text-decoration:none; border:0; border-radius:14px; padding:16px 18px; width:100%; background:#e5a93c; color:#17130c; font-weight:750; font-size:16px; cursor:pointer; }
+    button.secondary, a.fallback { background:#302e36; color:#f5f3ee; font-size:14px; padding:13px 16px; }
+    button:disabled { opacity:.55; cursor:default; }
     .status { min-height:22px; font-size:13px; color:#c8c5cc; text-align:center; }
-    footer { color:#77747e; font-size:11px; text-align:center; padding-top:20px; }
+    footer { color:#77747e; font-size:11px; text-align:center; padding-top:18px; }
     #ar-stage { display:none; position:fixed; inset:0; z-index:5; background:#000; }
     #ar-stage a-scene { position:absolute; inset:0; width:100%; height:100%; }
     #scan-ui { position:absolute; z-index:7; top:calc(env(safe-area-inset-top) + 18px); left:16px; right:16px; text-align:center; pointer-events:none; }
     #scan-ui span { display:inline-block; background:#111c; border:1px solid #ffffff33; border-radius:99px; padding:10px 15px; font-size:13px; }
-    #cancel-scan { position:absolute; z-index:8; bottom:calc(env(safe-area-inset-bottom) + 22px); left:20px; right:20px; }
+    #scan-controls { position:absolute; z-index:8; bottom:calc(env(safe-area-inset-bottom) + 22px); left:20px; right:20px; display:flex; flex-direction:column; gap:10px; }
     #video-stage { display:none; position:fixed; inset:0; z-index:10; background:#000; align-items:center; justify-content:center; }
     #result-video { width:100%; height:100%; object-fit:contain; background:#000; }
     #video-actions { position:absolute; z-index:12; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom) + 18px); display:flex; gap:10px; }
@@ -41,17 +41,18 @@
 </head>
 <body>
   <div class="shell" id="home">
-    <header><div class="brand">LibTok</div><div class="tag">AR · ДЕМО</div></header>
+    <header><div class="brand">LibTok</div><div class="tag">AR · ТЕСТ</div></header>
     <main>
       <div>
         <h1>Наведите камеру на Чичикова</h1>
-        <p style="margin-top:10px">Найдите портрет на экране другого устройства или на распечатке. При распознавании откроется полный ролик.</p>
+        <p style="margin-top:10px">Найдите портрет на экране другого устройства или на распечатке. При распознавании откроется ролик.</p>
       </div>
       <div class="visual">
         <img src="./chichikov-marker.webp" alt="Изображение-маркер Чичикова">
-        <div class="hint">Это изображение используется как маркер для запуска видео.</div>
+        <div class="hint">Маркер для распознавания.</div>
       </div>
-      <button id="start-scan">Включить камеру и сканировать</button>
+      <button id="start-scan" type="button">Включить камеру и сканировать</button>
+      <a class="fallback" href="https://libtok.ru/videos/chichikov.mp4">Открыть видео без камеры</a>
       <div class="status" id="home-status" aria-live="polite">Для работы разрешите доступ к камере.</div>
     </main>
     <footer>LibTok · Оживающие герои</footer>
@@ -68,16 +69,19 @@
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
       <a-entity id="chichikov-target" mindar-image-target="targetIndex: 0"></a-entity>
     </a-scene>
-    <div id="scan-ui"><span id="scan-status">Подготовка камеры и распознавания…</span></div>
-    <button class="secondary" id="cancel-scan">Отмена</button>
+    <div id="scan-ui"><span id="scan-status">Подготовка камеры…</span></div>
+    <div id="scan-controls">
+      <a class="fallback" href="https://libtok.ru/videos/chichikov.mp4">Не распознаёт — открыть видео</a>
+      <button class="secondary" id="cancel-scan" type="button">Отмена</button>
+    </div>
   </div>
 
   <div id="video-stage">
-    <video id="result-video" playsinline controls preload="metadata" crossorigin="anonymous"></video>
-    <div id="sound-note">Видео запускается без звука автоматически. Включите звук кнопкой плеера.</div>
+    <video id="result-video" playsinline controls preload="metadata"></video>
+    <div id="sound-note">Видео запущено без звука. Включите звук кнопкой плеера.</div>
     <div id="video-actions">
-      <button class="secondary" id="replay">Повторить</button>
-      <button id="scan-again">Сканировать ещё</button>
+      <button class="secondary" id="replay" type="button">Повторить</button>
+      <button id="scan-again" type="button">Сканировать ещё</button>
     </div>
   </div>
 
@@ -85,41 +89,46 @@
     const VIDEO_URL = 'https://libtok.ru/videos/chichikov.mp4';
     const home = document.getElementById('home');
     const homeStatus = document.getElementById('home-status');
+    const startBtn = document.getElementById('start-scan');
     const arStage = document.getElementById('ar-stage');
     const videoStage = document.getElementById('video-stage');
     const video = document.getElementById('result-video');
     const scene = document.getElementById('ar-scene');
     const target = document.getElementById('chichikov-target');
     const scanStatus = document.getElementById('scan-status');
+
     let arSystem = null;
     let found = false;
+    let busy = false;
+    let arReadyFired = false;
     let scanTimer = null;
 
     function setStatus(message, isError = false) {
       homeStatus.textContent = message;
       homeStatus.classList.toggle('error', isError);
     }
-    function setScanStatus(message) {
-      scanStatus.textContent = message;
-    }
+
     function waitForScene() {
       if (scene.hasLoaded) return Promise.resolve();
       return new Promise((resolve, reject) => {
-        const timeout = setTimeout(() => reject(new Error('Сцена распознавания не загрузилась за 15 секунд. Проверьте интернет и загрузку библиотек.')), 15000);
+        const timeout = setTimeout(() => reject(new Error('Не загрузился скрипт A-Frame/MindAR (проверьте сеть/CDN).')), 15000);
         scene.addEventListener('loaded', () => { clearTimeout(timeout); resolve(); }, { once: true });
       });
     }
+
     async function stopAR() {
       clearTimeout(scanTimer);
       try { if (arSystem) await arSystem.stop(); }
       catch (e) { console.warn('AR stop:', e); }
+      await new Promise((r) => setTimeout(r, 250));
       arStage.style.display = 'none';
     }
+
     async function showVideo() {
       if (found) return;
       found = true;
-      clearTimeout(scanTimer);
-      setScanStatus('Изображение распознано. Загружаем видео…');
+      busy = true;
+      scanStatus.textContent = 'Распознано. Загружаем видео…';
       await stopAR();
       videoStage.style.display = 'flex';
       video.src = VIDEO_URL;
@@ -128,51 +137,70 @@
       try { await video.play(); }
       catch (e) {
         document.getElementById('sound-note').textContent = 'Нажмите Play, чтобы запустить видео.';
-        console.warn('Autoplay was blocked:', e);
+        console.warn('Autoplay blocked:', e);
       }
+      busy = false;
     }
+
     async function startScan() {
+      if (busy) return;
+      busy = true;
+      startBtn.disabled = true;
       found = false;
+      arReadyFired = false;
       clearTimeout(scanTimer);
+
       video.pause();
       video.removeAttribute('src');
       video.load();
       videoStage.style.display = 'none';
       home.style.display = 'none';
       arStage.style.display = 'block';
-      setScanStatus('Загружаем модуль распознавания…');
+      scanStatus.textContent = 'Загружаем модуль распознавания…';
+
       try {
         await waitForScene();
         arSystem = scene.systems['mindar-image-system'];
-        if (!arSystem) throw new Error('Модуль MindAR не найден. Возможно, библиотека не загрузилась из сети.');
-        setScanStatus('Запрашиваем доступ к камере…');
+        if (!arSystem) throw new Error('Модуль MindAR не найден.');
+        scanStatus.textContent = 'Запрашиваем доступ к камере…';
         await arSystem.start();
-        setScanStatus('Камера работает. Наведите её на скриншот Чичикова с расстояния 20–40 см.');
+        if (!arReadyFired) {
+          scanStatus.textContent = 'Наведите камеру на портрет Чичикова (20–40 см).';
+        }
         scanTimer = setTimeout(() => {
-          if (!found) setScanStatus('Пока не распознано. Попробуйте приблизить изображение, убрать блики и держать телефон ровно.');
+          if (!found) scanStatus.textContent = 'Пока не распознано. Уберите блики или нажмите «Не распознаёт».';
         }, 12000);
       } catch (e) {
         console.error('AR start failed:', e);
         await stopAR();
         home.style.display = 'flex';
-        const message = e && e.message ? e.message : String(e);
-        setStatus('Ошибка запуска: ' + message, true);
+        setStatus('Ошибка запуска: ' + (e && e.message ? e.message : String(e)), true);
+      } finally {
+        busy = false;
+        startBtn.disabled = false;
       }
     }
 
-    scene.addEventListener('arReady', () => setScanStatus('Камера готова. Наведите её на скриншот Чичикова.'));
+    scene.addEventListener('arReady', () => {
+      arReadyFired = true;
+      if (!found) scanStatus.textContent = 'Камера готова. Наведите на портрет Чичикова.';
+    });
     scene.addEventListener('arError', (event) => {
       console.error('MindAR error:', event);
-      setScanStatus('Ошибка AR. Перезагрузите страницу и проверьте разрешение камеры.');
+      scanStatus.textContent = 'Ошибка камеры/AR. Проверьте разрешение или откройте видео кнопкой ниже.';
     });
     target.addEventListener('targetFound', showVideo);
     target.addEventListener('targetLost', () => {
-      if (!found) setScanStatus('Изображение потеряно. Верните скриншот в кадр.');
+      if (!found) scanStatus.textContent = 'Портрет вышел из кадра.';
     });
-    document.getElementById('start-scan').addEventListener('click', startScan);
+
+    startBtn.addEventListener('click', startScan);
     document.getElementById('cancel-scan').addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
       await stopAR();
       home.style.display = 'flex';
+      busy = false;
     });
     document.getElementById('scan-again').addEventListener('click', startScan);
     document.getElementById('replay').addEventListener('click', () => {
