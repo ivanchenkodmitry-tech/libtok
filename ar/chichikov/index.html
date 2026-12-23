@@ -36,7 +36,6 @@
     #sound-note { position:absolute; top:calc(env(safe-area-inset-top) + 18px); left:16px; right:16px; text-align:center; font-size:12px; color:white; text-shadow:0 1px 5px #000; pointer-events:none; }
     .error { color:#ffb4a9; }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
@@ -69,7 +68,7 @@
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
       <a-entity id="chichikov-target" mindar-image-target="targetIndex: 0"></a-entity>
     </a-scene>
-    <div id="scan-ui"><span>Наведите камеру на изображение Чичикова</span></div>
+    <div id="scan-ui"><span id="scan-status">Подготовка камеры и распознавания…</span></div>
     <button class="secondary" id="cancel-scan">Отмена</button>
   </div>
 
@@ -91,58 +90,85 @@
     const video = document.getElementById('result-video');
     const scene = document.getElementById('ar-scene');
     const target = document.getElementById('chichikov-target');
+    const scanStatus = document.getElementById('scan-status');
     let arSystem = null;
     let found = false;
+    let scanTimer = null;
 
     function setStatus(message, isError = false) {
       homeStatus.textContent = message;
       homeStatus.classList.toggle('error', isError);
     }
-
+    function setScanStatus(message) {
+      scanStatus.textContent = message;
+    }
+    function waitForScene() {
+      if (scene.hasLoaded) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error('Сцена распознавания не загрузилась за 15 секунд. Проверьте интернет и загрузку библиотек.')), 15000);
+        scene.addEventListener('loaded', () => { clearTimeout(timeout); resolve(); }, { once: true });
+      });
+    }
     async function stopAR() {
-      try {
-        if (arSystem) await arSystem.stop();
-      } catch (e) { console.warn('AR stop:', e); }
+      clearTimeout(scanTimer);
+      try { if (arSystem) await arSystem.stop(); }
+      catch (e) { console.warn('AR stop:', e); }
       arStage.style.display = 'none';
     }
-
     async function showVideo() {
       if (found) return;
       found = true;
+      clearTimeout(scanTimer);
+      setScanStatus('Изображение распознано. Загружаем видео…');
       await stopAR();
       videoStage.style.display = 'flex';
       video.src = VIDEO_URL;
-      video.muted = true; // Mobile browsers generally require muted autoplay.
+      video.muted = true;
       video.currentTime = 0;
-      try {
-        await video.play();
-      } catch (e) {
+      try { await video.play(); }
+      catch (e) {
         document.getElementById('sound-note').textContent = 'Нажмите Play, чтобы запустить видео.';
         console.warn('Autoplay was blocked:', e);
       }
     }
-
     async function startScan() {
       found = false;
+      clearTimeout(scanTimer);
       video.pause();
       video.removeAttribute('src');
       video.load();
       videoStage.style.display = 'none';
       home.style.display = 'none';
       arStage.style.display = 'block';
-      setStatus('Запускаем камеру…');
+      setScanStatus('Загружаем модуль распознавания…');
       try {
-        if (!arSystem) arSystem = scene.systems['mindar-image-system'];
+        await waitForScene();
+        arSystem = scene.systems['mindar-image-system'];
+        if (!arSystem) throw new Error('Модуль MindAR не найден. Возможно, библиотека не загрузилась из сети.');
+        setScanStatus('Запрашиваем доступ к камере…');
         await arSystem.start();
+        setScanStatus('Камера работает. Наведите её на скриншот Чичикова с расстояния 20–40 см.');
+        scanTimer = setTimeout(() => {
+          if (!found) setScanStatus('Пока не распознано. Попробуйте приблизить изображение, убрать блики и держать телефон ровно.');
+        }, 12000);
       } catch (e) {
-        arStage.style.display = 'none';
+        console.error('AR start failed:', e);
+        await stopAR();
         home.style.display = 'flex';
         const message = e && e.message ? e.message : String(e);
-        setStatus('Не удалось запустить камеру: ' + message, true);
+        setStatus('Ошибка запуска: ' + message, true);
       }
     }
 
+    scene.addEventListener('arReady', () => setScanStatus('Камера готова. Наведите её на скриншот Чичикова.'));
+    scene.addEventListener('arError', (event) => {
+      console.error('MindAR error:', event);
+      setScanStatus('Ошибка AR. Перезагрузите страницу и проверьте разрешение камеры.');
+    });
     target.addEventListener('targetFound', showVideo);
+    target.addEventListener('targetLost', () => {
+      if (!found) setScanStatus('Изображение потеряно. Верните скриншот в кадр.');
+    });
     document.getElementById('start-scan').addEventListener('click', startScan);
     document.getElementById('cancel-scan').addEventListener('click', async () => {
       await stopAR();
